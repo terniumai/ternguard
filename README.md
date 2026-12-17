@@ -116,8 +116,8 @@ deploying or using ternguard, you acknowledge that:
 - **It cannot prevent harm.** ternguard cannot guarantee that harmful actions
   by or toward the children using your application will be detected, averted or
   reported.
-- **It is one component of a safety-in-depth approach, not a safeguard 
-  on its own.**  You are responsible for the safety of your
+- **It is one component of a safety-in-depth approach, not a safeguard on its own.**  
+  You are responsible for the safety of your
   own application, including human review, escalation paths,
   parental controls and compliance with the child-safety and 
   privacy laws that apply to you.
@@ -154,6 +154,9 @@ vulnerabilities as described in [SECURITY.md](SECURITY.md).
   monitoring and alert delivery. The dashboard and demo chat store conversations
   locally. Session review is available outside the moderation API. Your team
   sets escalation policy and handles any reporting obligations.
+- **Live Chat app.** The live chat app is provided as-is for demonstration purposes only,
+  so you can try out how ternguard responds to your own queries. It is not intended
+  for any live production use cases, human escalation, or crisis mitigation.
 
 Version-specific bugs are listed under **Known issues** in the [changelog](CHANGELOG.md).
 
@@ -171,6 +174,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT
 Report bugs and feature requests in [GitHub Issues](https://github.com/terniumai/ternguard/issues/new/choose).
 Report vulnerabilities, including guardrail bypasses, through GitHub private
 vulnerability reporting as described in [SECURITY.md](SECURITY.md).
+
+## Commercial support
+
+Ternium AI offers engineering help with integrating ternguard into your application, and building alerting / escalation workflows around it. 
+Contact us at [Ternium Contact](https://www.ternium.ai/contact).
 
 ## License
 
