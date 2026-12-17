@@ -1,0 +1,119 @@
+/* The ?v= value is the file's content version; a test keeps the two in step. */
+@font-face {
+  font-family: "Raleway";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/raleway-latin-wght-normal.woff2?v=b1bef1f03a77") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --tg-surface: var(--ternium-white);
+  --tg-surface-tint: var(--ternium-orange-light);
+  --tg-surface-subtle: var(--ternium-gray-light);
+  --tg-surface-inverse: var(--ternium-charcoal);
+  --tg-text: var(--ternium-charcoal);
+  --tg-text-muted: var(--ternium-gray);
+  --tg-text-inverse: var(--ternium-white);
+  --tg-text-on-tint: var(--ternium-charcoal);
+  --tg-text-on-accent: var(--ternium-charcoal);
+  --tg-text-on-accent-strong: var(--ternium-white);
+  --tg-border: var(--ternium-gray-light);
+  --tg-border-control: var(--ternium-gray);
+  --tg-accent: var(--ternium-orange);
+  --tg-accent-strong: var(--ternium-orange-dark);
+  --tg-focus: var(--ternium-orange);
+  --tg-focus-on-tint: var(--ternium-orange-dark);
+  --tg-tint-rule: var(--ternium-gray-light);
+  --tg-font-sans: "Raleway", "Helvetica Neue", Arial, sans-serif;
+  --tg-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Functional colors are a product choice. The kit defines no status palette. */
+  --tg-status-neutral: #334155;
+  --tg-status-neutral-bg: #f1f5f9;
+  --tg-status-success: #166534;
+  --tg-status-success-bg: #dcfce7;
+  --tg-status-warning: #713f12;
+  --tg-status-warning-bg: #fef3c7;
+  --tg-status-danger: #991b1b;
+  --tg-status-danger-bg: #fef2f2;
+  --tg-risk-none: var(--tg-status-neutral);
+  --tg-risk-none-bg: var(--tg-status-neutral-bg);
+  --tg-risk-low: #3f6212;
+  --tg-risk-low-bg: #ecfccb;
+  --tg-risk-medium: var(--tg-status-warning);
+  --tg-risk-medium-bg: var(--tg-status-warning-bg);
+  --tg-risk-high: var(--tg-status-danger);
+  --tg-risk-high-bg: var(--tg-status-danger-bg);
+  --tg-risk-critical: #6d28d9;
+  --tg-risk-critical-bg: #f5f3ff;
+
+  /* Layout and monospace are product choices. */
+  --tg-space-4: 4px;
+  --tg-space-8: 8px;
+  --tg-space-12: 12px;
+  --tg-space-16: 16px;
+  --tg-space-24: 24px;
+  --tg-space-32: 32px;
+  --tg-space-48: 48px;
+  --tg-text-12: .75rem;
+  --tg-text-14: .875rem;
+  --tg-text-16: 1rem;
+  --tg-text-20: 1.25rem;
+  --tg-text-24: 1.5rem;
+  --tg-text-32: 2rem;
+  --tg-width-wide: 1080px;
+  --tg-width-data: 1440px;
+  --tg-width-reading: 760px;
+  --tg-breakpoint-small: 640px;
+  --tg-breakpoint-wide: 1024px;
+  --tg-radius-card: 8px;
+  --tg-radius-pill: 999px;
+  --tg-target-touch: 44px;
+  --tg-focus-width: 3px;
+  /* Chart series: fixed categorical order; each ink is the text colour drawn on that fill. */
+  --tg-series-1: #2a78d6; --tg-series-1-ink: #ffffff;
+  --tg-series-2: #eb6834; --tg-series-2-ink: #0b0b0b;
+  --tg-series-3: #1baf7a; --tg-series-3-ink: #0b0b0b;
+  --tg-series-4: #eda100; --tg-series-4-ink: #0b0b0b;
+  --tg-series-5: #e87ba4; --tg-series-5-ink: #0b0b0b;
+  --tg-series-6: #008300; --tg-series-6-ink: #ffffff;
+  --tg-good: #0ca30c; --tg-good-ink: #0b0b0b;
+  --tg-bad: #d03b3b; --tg-bad-ink: #ffffff;
+  --tg-viz-axis: #c3c2b7;
+  --tg-viz-muted: #52514e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* The kit has no dark theme. Charcoal bands use a rule for separation. */
+    color-scheme: dark;
+    --tg-surface: var(--ternium-charcoal);
+    --tg-surface-tint: var(--ternium-charcoal);
+    --tg-surface-subtle: var(--ternium-charcoal);
+    --tg-text: var(--ternium-white);
+    --tg-text-muted: var(--ternium-gray-light);
+    --tg-text-on-tint: var(--ternium-white);
+    --tg-border: var(--ternium-gray-light);
+    --tg-border-control: var(--ternium-gray-light);
+    --tg-focus-on-tint: var(--ternium-orange);
+    --tg-tint-rule: var(--ternium-orange);
+    --tg-status-neutral: #e2e8f0;
+    --tg-status-neutral-bg: #334155;
+    --tg-status-success: #bbf7d0;
+    --tg-status-success-bg: #14532d;
+    --tg-status-warning: #fde68a;
+    --tg-status-warning-bg: #422006;
+    --tg-status-danger: #fecaca;
+    --tg-status-danger-bg: #450a0a;
+    --tg-risk-low: #d9f99d;
+    --tg-risk-low-bg: #365314;
+    --tg-risk-critical: #ddd6fe;
+    --tg-risk-critical-bg: #2e1065;
+    --tg-series-1: #3987e5; --tg-series-2: #d95926; --tg-series-3: #199e70;
+    --tg-series-4: #c98500; --tg-series-5: #d55181;
+    --tg-viz-axis: #475569;
+    --tg-viz-muted: #cbd5e1;
+  }
+}

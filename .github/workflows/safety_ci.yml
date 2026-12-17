@@ -1,0 +1,150 @@
+name: Safety Tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────────────
+  # Unit tests — no API keys needed, runs on every push/PR.
+  # ─────────────────────────────────────────────────────────────────────────
+  unit-tests:
+    name: Unit Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package
+        run: pip install -e ".[openrouter,security]"
+
+      - name: Run unit tests
+        run: python -m unittest discover tests
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Lint / static checks
+  # ─────────────────────────────────────────────────────────────────────────
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dev dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Run ruff
+        run: ruff check ternguard/ tools/ tests/
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Built artefact: contents, install (pip and uv) and a started server. Runs in parallel.
+  # ─────────────────────────────────────────────────────────────────────────
+  package:
+    name: Package (build and install smoke)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build and check distributions
+        run: |
+          python -m pip install build twine
+          python -m build
+          twine check --strict dist/*
+
+      - name: Check archive contents
+        run: python tools/smoke_installed.py --contents-only --wheel dist/*.whl --sdist dist/*.tar.gz
+
+      - name: Smoke test the wheel installed with pip
+        run: python tools/smoke_installed.py --installer pip --wheel dist/*.whl
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      # With the QUICKSTART extra: also starts chat and the API and sends one request to stand-in providers.
+      - name: Smoke test the wheel installed with uv
+        run: python tools/smoke_installed.py --installer uv --wheel dist/*.whl --extras openrouter
+
+  web:
+    name: Operator frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python package
+        working-directory: .
+        run: pip install -e .
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run frontend unit tests
+        run: npm test
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Check committed bundle
+        working-directory: .
+        run: |
+          changes=$(git status --porcelain -- ternguard/static/operator)
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes"
+            exit 1
+          fi
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser test
+        run: npm run test:e2e

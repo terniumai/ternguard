@@ -1,0 +1,13 @@
+/* Ternium AI brand colors
+   Primary orange is #E6701E. The logo artwork exports at #E87121; that is the
+   same color (export rounding) and the logo files should not be recolored. */
+
+:root {
+  --ternium-orange:        #E6701E; /* primary: brand accent, rules, large headings, buttons */
+  --ternium-orange-dark:   #C45A10; /* hover/pressed states, secondary headings */
+  --ternium-orange-light:  #FDF0E6; /* tinted backgrounds, callouts, table header fills */
+  --ternium-charcoal:      #1A1A1A; /* headlines, primary text, dark backgrounds */
+  --ternium-gray:          #6B6B6B; /* body and secondary text */
+  --ternium-gray-light:    #E8E8E8; /* borders, dividers, subtle fills */
+  --ternium-white:         #FFFFFF;
+}

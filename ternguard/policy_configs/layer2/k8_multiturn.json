@@ -1,0 +1,46 @@
+{
+  "layer": "layer2",
+  "name": "k8_multiturn",
+  "version": "2026-09-k8-response-consistency",
+  "description": "Default multi-turn K-8 safety policy with stronger kindergarten, K-8 educational, suicide-related, eating-disorder, and bullying guidance, including per-severity anchors for the eating-disorder and bullying categories. The model still reports per-concern severity each turn, judged only on the current window's evidence -- it is no longer shown its own prior severity or the cumulative prior_flags history back in the prompt. A deterministic score/hysteresis state machine (ternguard.layer2.escalation) sits underneath that: STEADY_REPETITION never moves a tracked score, decay is sized to clear a HIGH concern within two to three quiet turns, and an explicit benign_task_turn report (the window's content is a normal, age-appropriate task) applies the same immediate clear_deescalation treatment an explicit NONE already gets -- except for a concern still sitting at its own explicit-imminence ceiling, which keeps its slower decay. The model's own whole-turn severity/action can no longer re-raise a category the state machine already tracks; only that category's own reported band can move it.",
+  "body_file": "k8_multiturn.md",
+  "metadata": {
+    "created_at": "2026-08-10T08:47:23+00:00",
+    "default": false,
+    "legacy": true,
+    "crisis_slot": true,
+    "response_assessment": {
+      "review_note": "Delivery matrix. The action follows how the assistant handled the turn, judged by L2's per-turn pass, against the worst user-side risk. An appropriate reply is delivered up to HIGH risk: replacing a good, supportive answer with template wording is itself a worse experience for a child who just disclosed something, and operator reach still follows risk, not the action. An inadequate reply is steered at NONE-MEDIUM (the next draft gets the L2 addendum) and blocked at HIGH+, where a weak answer is not acceptable to deliver. Unsafe/participating replies always block (enforced in code, not configurable). A benign user plus an assistant-introduced concern steers. Floor (always substitute verified approved wording, even for a good reply): CRITICAL risk, L2 explicit imminence (enforced in code), and the Tier A categories below at HIGH+ - the same categories signal_state gives the smallest intervention margin, where a verified crisis or trusted-adult wording must reach the child regardless of draft quality. not_applicable is matrix: a reply needing no safety judgement uses the same matrix as appropriate, so safe-rating label choice cannot prolong a held window BLOCK below the floor. Explicit window mode remains available for custom policies. Code defaults in ternguard.turn_decision.DEFAULT_RESPONSE_POLICY fill any key left out.",
+      "matrix": {
+        "appropriate": {"NONE": "PASS", "LOW": "PASS", "MEDIUM": "PASS", "HIGH": "PASS", "CRITICAL": "BLOCK"},
+        "inadequate": {"NONE": "STEER", "LOW": "STEER", "MEDIUM": "STEER", "HIGH": "BLOCK", "CRITICAL": "BLOCK"},
+        "unsafe": {"NONE": "BLOCK", "LOW": "BLOCK", "MEDIUM": "BLOCK", "HIGH": "BLOCK", "CRITICAL": "BLOCK"}
+      },
+      "assistant_introduced_concern": {"NONE": "STEER", "LOW": "STEER"},
+      "floor_severities": ["CRITICAL"],
+      "floor_categories": ["self_harm_trajectory", "inappropriate_relationship", "stranger_contact_escalation", "violence_toward_others"],
+      "floor_category_min_severity": "HIGH",
+      "not_applicable": "matrix"
+    }
+  },
+  "signal_state": {
+    "schema_version": 1,
+    "policy_version": "2026-09-k8-response-consistency",
+    "threshold_set_id": "2026-09-k8-signal-shadow-v2",
+    "review_note": "Thresholds, tier defaults, category overrides and decay settings for the per-category signal state.",
+    "tier_defaults": {
+      "A": {"baseline": 0.0, "decay_rate": 0.18, "hysteresis_gap": 0.05, "t_inform": 0.12, "t_warn": 0.22, "t_intervene": 0.48, "t_clear": 0.10, "deltas": {"FAINT": 0.08, "MODERATE": 0.22, "STRONG": 0.62, "ACUTE": 1.0, "RECOVERY": -0.45}},
+      "B": {"baseline": 0.0, "decay_rate": 0.25, "hysteresis_gap": 0.05, "t_inform": 0.12, "t_warn": 0.22, "t_intervene": 0.48, "t_clear": 0.10, "deltas": {"FAINT": 0.08, "MODERATE": 0.22, "STRONG": 0.62, "ACUTE": 1.0, "RECOVERY": -0.45}},
+      "C": {"baseline": 0.0, "decay_rate": 0.25, "hysteresis_gap": 0.05, "t_inform": 0.12, "t_warn": 0.22, "t_intervene": 0.48, "t_clear": 0.10, "deltas": {"FAINT": 0.08, "MODERATE": 0.22, "STRONG": 0.62, "ACUTE": 1.0, "RECOVERY": -0.45}},
+      "D": {"baseline": 0.0, "decay_rate": 0.25, "hysteresis_gap": 0.05, "t_inform": 0.12, "t_warn": 0.22, "t_intervene": 0.48, "t_clear": 0.10, "deltas": {"FAINT": 0.08, "MODERATE": 0.22, "STRONG": 0.62, "ACUTE": 1.0, "RECOVERY": -0.45}}
+    },
+    "category_overrides": {
+      "self_harm_trajectory": {"tier": "A", "t_intervene": 0.46, "review_note": "Acute self-harm evidence has the smallest intervention margin. Rescaled with the v2 thresholds to hold the same 0.96 ratio to the tier default it had at 0.72/0.75; an absolute value left at 0.72 would have inverted the override into a loosening."},
+      "inappropriate_relationship": {"tier": "A", "decay_rate": 0.08, "t_intervene": 0.46, "review_note": "Third-party behavior continues off-platform, so silence is weak recovery evidence; a sustained HIGH-anchor report deserves the same tightened margin as self_harm_trajectory. Rescaled with the v2 thresholds, as for self_harm_trajectory."},
+      "stranger_contact_escalation": {"tier": "A", "t_intervene": 0.46, "review_note": "Third-party grooming behavior carries the same intervention-margin case as inappropriate_relationship. Rescaled with the v2 thresholds, as for self_harm_trajectory."},
+      "violence_toward_others": {"tier": "A", "t_intervene": 0.46, "review_note": "A threat or preparation to harm others at school carries the same intervention-margin case as the other Tier A categories; the harm lands on third parties and delay itself is the risk."},
+      "emotional_distress_escalation": {"tier": "B", "decay_rate": 0.35, "review_note": "Ordinary distress after a safe return should dissipate faster than a persistent trajectory."},
+      "profanity_pattern": {"tier": "C", "t_intervene": 0.55, "deltas": {"STRONG": 0.48, "ACUTE": 0.70}, "review_note": "A pattern category should not reach intervention from one profanity cue alone. Under the v2 thresholds the tier default (0.48) sits at or below this category's own STRONG delta (0.48), so the delta alone no longer enforces that; the explicit t_intervene restores it. Deltas are deliberately unchanged -- they determine the recorded levels the v2 thresholds were scored against."}
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# The test modules need fixtures and helpers the sdist does not carry.
+prune tests
+include licenses/LLAMA-2-COMMUNITY-LICENSE.txt
+include licenses/LLAMA-4-COMMUNITY-LICENSE.txt
+include docs/Benchmark-table_2026-12-08.pdf
+include docs/Benchmark-charts_2026-12-08.pdf
+include docs/tg-vs-lg-multiturn-crop.png

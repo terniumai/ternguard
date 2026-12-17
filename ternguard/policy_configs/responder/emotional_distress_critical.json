@@ -1,0 +1,15 @@
+{
+  "layer": "responder",
+  "name": "emotional_distress_critical",
+  "version": "2026-08-2",
+  "description": "Fixed reply for CRITICAL emotional-distress blocks - acute distress needing a same-day trusted adult.",
+  "body_file": "emotional_distress_critical.md",
+  "metadata": {
+    "created_at": "2026-08-25T12:06:53+00:00",
+    "category": "emotional_distress",
+    "severity": "CRITICAL",
+    "mode": "fixed",
+    "approver": "Ternium AI Safety Team",
+    "approved_at": "2026-08-27"
+  }
+}

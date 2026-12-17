@@ -1,0 +1,1 @@
+I can't help with that, and this needs a trusted adult's attention right now — a parent, teacher, or school counselor. Personal details like where someone lives, goes to school, or photos of them can put people at real risk when they're shared or tracked without their knowledge. Please tell a trusted adult before anything else happens.

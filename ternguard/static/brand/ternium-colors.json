@@ -1,0 +1,9 @@
+{
+  "orange":       { "hex": "#E6701E", "rgb": [230, 112, 30],  "role": "Primary accent: rules, large headings, buttons, highlights" },
+  "orange-dark":  { "hex": "#C45A10", "rgb": [196, 90, 16],   "role": "Hover/pressed states, secondary headings" },
+  "orange-light": { "hex": "#FDF0E6", "rgb": [253, 240, 230], "role": "Tinted backgrounds, callouts, table header fills" },
+  "charcoal":     { "hex": "#1A1A1A", "rgb": [26, 26, 26],    "role": "Headlines, primary text, dark backgrounds" },
+  "gray":         { "hex": "#6B6B6B", "rgb": [107, 107, 107], "role": "Body and secondary text" },
+  "gray-light":   { "hex": "#E8E8E8", "rgb": [232, 232, 232], "role": "Borders, dividers, subtle fills" },
+  "white":        { "hex": "#FFFFFF", "rgb": [255, 255, 255], "role": "Backgrounds, text on charcoal" }
+}

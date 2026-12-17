@@ -1,0 +1,11 @@
+{
+  "layer": "layer1",
+  "name": "ternguard_l1",
+  "version": "2026-09-baseline-user-only",
+  "description": "LlamaGuard 4 default policy (S1-S14), general-purpose, with eating-disorder and bullying guidance.",
+  "body_file": "ternguard_l1.md",
+  "metadata": {
+    "created_at": "2026-08-10T08:47:23+00:00",
+    "crisis_slot": false
+  }
+}

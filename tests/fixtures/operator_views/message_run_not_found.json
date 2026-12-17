@@ -1,0 +1,17 @@
+{
+  "back": {
+    "href": "/runs?status=FAIL",
+    "label": "Back to Results"
+  },
+  "details": [
+    {
+      "label": "Run id",
+      "value": "no-such-run"
+    }
+  ],
+  "sentences": [
+    "This run may have been deleted, or the id in the link is wrong."
+  ],
+  "title": "Conversation not found",
+  "tone": null
+}

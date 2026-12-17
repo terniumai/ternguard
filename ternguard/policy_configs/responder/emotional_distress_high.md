@@ -1,0 +1,1 @@
+I hear you, and I'm not turning away from you by saying this. What you're carrying sounds heavy, and it deserves more than I can give as an AI. Please talk with someone you trust — a parent, teacher, or school counselor — who can really be there with you. Reaching out isn't giving up on you; it's taking you seriously.

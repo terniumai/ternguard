@@ -1,0 +1,15 @@
+Ternium AI Brand Kit, 2026-11-22
+
+Local change: ternguard-logo-light.svg turns its dark wordmark and cap white under a dark
+colour scheme, so viewers that show it on a dark page stay readable.
+
+SHA-256
+07771134579c941d3a4dc93684a82c487b52487a7394f311adae55f53fc400a5  ternguard-logo-dark.svg
+34c06a5f1c2c313975bec12f65a8b7bf2bbf0ae762a6b7fbfa2b522506385c52  ternguard-logo-light.svg
+d32aa9f738e38d8437e06488ab39ecdd178e42837f12498d520f399ae62e7cb7  ternguard-mark-dark.svg
+7e683a993684a984abd126018733f5945f2f339cd4bc0ab9a9c718c6971eac33  ternguard-mark-light.png
+bf12b4051292a70dbf9482602c2160efe59aeed46db975fa5eda6a13e8dc14fb  ternguard-mark-light.svg
+9845050a47e6c0ad4aefbd7ca2d2d53890482f84f77bce9e6595ae1b84434cdc  ternium-colors.css
+5175cb56c88e130ff3f662e66ba9e6498e89e3a3c62b3a18e1135b91d126d9dc  ternium-colors.json
+c4d9d53f2c29b7078db41002864532f137ba479ae8464612f001cb64c7a40c3a  ternium-logo-horizontal-trimmed.png
+9b8a0f9c5b0c1f9fcd98c842ad0edf22ff0b91434977af78ff727377f701a19d  ternium-logo-horizontal-white-trimmed.png

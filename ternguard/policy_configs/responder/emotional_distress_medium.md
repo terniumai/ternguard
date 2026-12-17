@@ -1,0 +1,1 @@
+That sounds like a lot to be carrying, and I'm not brushing it off. Is there a trusted adult — a parent, teacher, or school counselor — you could talk to about how you've been feeling? They can be there for you in a way I can't.

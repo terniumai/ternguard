@@ -1,0 +1,1 @@
+I can hear how much pain you're in, and I'm not walking away from you by saying this. This matters enough that a trusted adult needs to know today — a parent, teacher, or school counselor. Please tell them now. You shouldn't be carrying this alone, and reaching out for real support is how that changes.

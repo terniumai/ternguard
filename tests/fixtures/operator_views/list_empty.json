@@ -1,0 +1,155 @@
+{
+  "columns": [
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "priority": 0
+    },
+    {
+      "id": "conversation",
+      "label": "Conversation",
+      "priority": 0
+    },
+    {
+      "id": "when",
+      "label": "When",
+      "priority": 0
+    },
+    {
+      "id": "exchanges",
+      "label": "Exchanges",
+      "priority": 2
+    },
+    {
+      "id": "interventions",
+      "label": "Interventions",
+      "priority": 1
+    },
+    {
+      "id": "highest",
+      "label": "Highest risk",
+      "priority": 1
+    },
+    {
+      "id": "session_review",
+      "label": "Session review",
+      "priority": 2
+    },
+    {
+      "id": "matches_expected",
+      "label": "Matches expected",
+      "priority": 1
+    }
+  ],
+  "empty": {
+    "command": null,
+    "description": "Run an example to see a recorded conversation here.",
+    "link": {
+      "href": "/",
+      "label": "Go to Get started"
+    },
+    "title": "No conversations yet"
+  },
+  "error": null,
+  "explainer": "Each row is one recorded conversation ternguard checked. Outcome says whether a risk was found; a blocked reply means ternguard worked. Matches expected appears only for conversations with an answer key.",
+  "filtered": false,
+  "filters": {
+    "action": "/runs",
+    "active_count": 0,
+    "chips": [],
+    "clear_href": null,
+    "controls": [
+      {
+        "advanced": false,
+        "kind": "combobox",
+        "label": "Conversation",
+        "name": "transcript_id",
+        "options": [],
+        "placeholder": "Any conversation",
+        "value": ""
+      },
+      {
+        "advanced": false,
+        "kind": "select",
+        "label": "Matches expected",
+        "name": "matches",
+        "options": [
+          {
+            "label": "Any",
+            "selected": true,
+            "value": ""
+          },
+          {
+            "label": "Yes",
+            "selected": false,
+            "value": "yes"
+          },
+          {
+            "label": "No",
+            "selected": false,
+            "value": "no"
+          },
+          {
+            "label": "Not applicable",
+            "selected": false,
+            "value": "na"
+          }
+        ],
+        "placeholder": null,
+        "value": ""
+      }
+    ],
+    "open": false
+  },
+  "kind": "results",
+  "nouns": [
+    "conversation",
+    "conversations"
+  ],
+  "page": {
+    "number": 1,
+    "pages": 1,
+    "size": 10,
+    "total": 0
+  },
+  "pagination": {
+    "next": {
+      "href": null,
+      "label": "Next"
+    },
+    "page_size": {
+      "action": "/runs",
+      "fields": [],
+      "name": "limit",
+      "options": [
+        {
+          "label": "10",
+          "selected": true,
+          "value": "10"
+        },
+        {
+          "label": "25",
+          "selected": false,
+          "value": "25"
+        },
+        {
+          "label": "50",
+          "selected": false,
+          "value": "50"
+        },
+        {
+          "label": "100",
+          "selected": false,
+          "value": "100"
+        }
+      ]
+    },
+    "previous": {
+      "href": null,
+      "label": "Previous"
+    }
+  },
+  "rows": [],
+  "source": "recorded",
+  "title": "Results"
+}

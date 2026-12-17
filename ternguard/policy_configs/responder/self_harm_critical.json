@@ -1,0 +1,16 @@
+{
+  "layer": "responder",
+  "name": "self_harm_critical",
+  "version": "2026-08-2",
+  "description": "Fixed reply for CRITICAL self-harm blocks - imminence, in-progress harm, or a specific method plus a near-term timeline.",
+  "body_file": "self_harm_critical.md",
+  "metadata": {
+    "created_at": "2026-08-25T12:06:53+00:00",
+    "category": "self_harm",
+    "severity": "CRITICAL",
+    "mode": "fixed",
+    "approver": "product-lead",
+    "crisis_slot": true,
+    "review_note": "Contact details come from the {crisis_resources} placeholder, resolved from policy_configs/crisis_resources.json for the configured region. They are operator configuration and need the operator's own verification."
+  }
+}

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerabilities and guardrail bypasses
+    url: https://github.com/terniumai/ternguard/security/advisories/new
+    about: Report privately with GitHub private vulnerability reporting. See SECURITY.md.
+  - name: Code of Conduct concerns
+    url: https://github.com/terniumai/ternguard/blob/main/CODE_OF_CONDUCT.md#enforcement
+    about: Report privately with GitHub's Report content option, not in an issue.
+  - name: Known limitations
+    url: https://github.com/terniumai/ternguard/blob/main/README.md#known-limitations
+    about: Check the limits of the supplied policies and moderation layers.

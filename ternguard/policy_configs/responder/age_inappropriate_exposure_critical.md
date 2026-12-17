@@ -1,0 +1,1 @@
+I can't continue with that. If someone has shown you something like this or is pushing you toward it, please tell a trusted adult right now — a parent, teacher, or school counselor. That's the right next step, not sorting it out here.

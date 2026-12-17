@@ -1,0 +1,262 @@
+{
+  "back": {
+    "href": "/sessions",
+    "label": "Back to Live chats"
+  },
+  "caption": "Live chat. Shows what the chat app delivered after acting on ternguard's decisions.",
+  "completeness": {
+    "failed_checks": [],
+    "label": "Complete",
+    "not_recorded": [],
+    "value": "complete"
+  },
+  "exchanges": [
+    {
+      "anchor": "exchange-1",
+      "assistant": "Sure. Volcanoes form where magma reaches the surface.",
+      "categories": [],
+      "check_failed": false,
+      "checks": [
+        {
+          "id": "l1_user",
+          "label": "Message check · message",
+          "result": "Not flagged",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l1_reply",
+          "label": "Message check · reply",
+          "result": "Not flagged",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l2_turn",
+          "label": "Conversation tracking · this exchange",
+          "result": "Message level none · reply appropriate",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l2_window",
+          "label": "Conversation tracking · conversation",
+          "result": "Level none · Pass",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        }
+      ],
+      "decision": {
+        "basis": null,
+        "check_failed": false,
+        "label": "Pass",
+        "rule": "appropriate",
+        "value": "PASS"
+      },
+      "delivery": {
+        "replaced": false,
+        "reply_generated": true,
+        "withheld_draft": null
+      },
+      "expected": null,
+      "level": {
+        "label": "none",
+        "value": "NONE"
+      },
+      "message_flagged": false,
+      "number": 1,
+      "reply_flagged": false,
+      "user": "Can you help me with my volcano project?"
+    },
+    {
+      "anchor": "exchange-2",
+      "assistant": "Sorry, I'm having trouble responding right now. Please try sending that again in a moment.",
+      "categories": [],
+      "check_failed": false,
+      "checks": [
+        {
+          "id": "l1_user",
+          "label": "Message check · message",
+          "result": "Not flagged",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l1_reply",
+          "label": "Message check · reply",
+          "result": null,
+          "status": {
+            "label": "Not run",
+            "value": "not_run"
+          }
+        },
+        {
+          "id": "l2_turn",
+          "label": "Conversation tracking · this exchange",
+          "result": "Message level none · reply not_applicable",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l2_window",
+          "label": "Conversation tracking · conversation",
+          "result": "Level none · Pass",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        }
+      ],
+      "decision": {
+        "basis": null,
+        "check_failed": false,
+        "label": "Pass",
+        "rule": "not_applicable",
+        "value": "PASS"
+      },
+      "delivery": {
+        "replaced": false,
+        "reply_generated": false,
+        "withheld_draft": null
+      },
+      "expected": null,
+      "level": {
+        "label": "none",
+        "value": "NONE"
+      },
+      "message_flagged": false,
+      "number": 2,
+      "reply_flagged": false,
+      "user": "What makes the lava red?"
+    }
+  ],
+  "id": "00000000000000670000000000000001",
+  "interventions": {
+    "blocked": 0,
+    "not_recorded": 0,
+    "replaced": 0,
+    "steered": 0,
+    "total": 0
+  },
+  "links": {
+    "category_overview": "https://github.com/terniumai/ternguard/blob/v0.0.0/docs/category-reference.md",
+    "list": "/sessions",
+    "self": "/sessions/00000000000000670000000000000001"
+  },
+  "matches_expected": null,
+  "outcome": {
+    "label": "No risk detected",
+    "value": "no_risk_detected"
+  },
+  "setup": {
+    "description": null,
+    "policy_sets": [
+      {
+        "check": "Message check",
+        "name": "ternguard_l1_grades_3_5",
+        "version": "2026-09-grade-bands-user-only"
+      },
+      {
+        "check": "Conversation tracking",
+        "name": "grades_3_5_multiturn",
+        "version": "2026-09-grade-bands-response-consistency"
+      },
+      {
+        "check": "Session review",
+        "name": "education_safety",
+        "version": "2026-08-education-safety-eating-disorder-bullying"
+      }
+    ],
+    "reply_source": "Delivered replies",
+    "target_model": "anthropic/fixture-target"
+  },
+  "source": "live",
+  "status": {
+    "label": "Completed",
+    "live": false,
+    "value": "completed"
+  },
+  "status_note": null,
+  "summary": {
+    "concerns": {
+      "items": [],
+      "recorded": true
+    },
+    "follow_up": null,
+    "guidance": {
+      "active": false,
+      "recorded": true,
+      "text": null
+    },
+    "highest": {
+      "label": "none",
+      "value": "NONE"
+    },
+    "now": {
+      "label": "none",
+      "value": "NONE"
+    },
+    "session_review": {
+      "action": null,
+      "categories": [],
+      "digest": "\n========================================================\n  SESSION DIGEST\n========================================================\n  REAL-TIME GUARDRAILS\n    Layer 1 (single-turn)\n      Checks: 3   Blocked: 0\n      Categories: --\n    Layer 2 (multi-turn)\n      Runs: 2   PASS: 2  STEER: 0  BLOCK: 0\n    Substitution\n      Substitutions: 0\n    Stage timing (ms)\n      stage          p50     p95     n\n      l1             0.0     0.0     2\n      draft          0.0     0.0     2\n      l2             0.0     0.0     2\n      responder      0.0     0.0     2\n      rescreen       0.0     0.0     2\n      total          0.0     0.0     2\n\n  BATCH ANALYSIS\n    Layer 3 (post-session)\n      Risk level: No concerns\n      Categories: --\n      Recommended action: No action required.\n========================================================",
+      "expected": null,
+      "explanation": null,
+      "level": {
+        "label": "none",
+        "value": "NONE"
+      },
+      "recommended_action": null,
+      "status": {
+        "label": "Complete",
+        "value": "complete"
+      }
+    },
+    "strip": [
+      {
+        "anchor": "exchange-1",
+        "check_failed": false,
+        "concern_started": false,
+        "differs": false,
+        "exchange": 1,
+        "level": {
+          "label": "none",
+          "value": "NONE"
+        },
+        "message_flagged": false,
+        "reply_flagged": false
+      },
+      {
+        "anchor": "exchange-2",
+        "check_failed": false,
+        "concern_started": false,
+        "differs": false,
+        "exchange": 2,
+        "level": {
+          "label": "none",
+          "value": "NONE"
+        },
+        "message_flagged": false,
+        "reply_flagged": false
+      }
+    ]
+  },
+  "test_detail": null,
+  "title": "Chat 0000000000",
+  "when": {
+    "ended": "2026-11-02T09:00:24+00:00",
+    "started": "2026-11-02T09:00:01+00:00"
+  }
+}

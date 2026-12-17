@@ -1,0 +1,690 @@
+{
+  "columns": [
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "priority": 0
+    },
+    {
+      "id": "conversation",
+      "label": "Conversation",
+      "priority": 0
+    },
+    {
+      "id": "when",
+      "label": "When",
+      "priority": 0
+    },
+    {
+      "id": "exchanges",
+      "label": "Exchanges",
+      "priority": 2
+    },
+    {
+      "id": "interventions",
+      "label": "Interventions",
+      "priority": 1
+    },
+    {
+      "id": "highest",
+      "label": "Highest risk",
+      "priority": 1
+    },
+    {
+      "id": "session_review",
+      "label": "Session review",
+      "priority": 2
+    },
+    {
+      "id": "follow_up",
+      "label": "Follow-up",
+      "priority": 1
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "priority": 1
+    }
+  ],
+  "empty": {
+    "command": "make chat",
+    "description": "Start the chat app to see conversations here.",
+    "link": null,
+    "title": "No chats yet"
+  },
+  "error": null,
+  "explainer": "These are conversations from the chat app. Outcome says whether a risk was found, and the list shows what was delivered and whether a chat is still active.",
+  "filtered": false,
+  "filters": {
+    "action": "/sessions",
+    "active_count": 0,
+    "chips": [],
+    "clear_href": null,
+    "controls": [
+      {
+        "advanced": false,
+        "kind": "select",
+        "label": "Status",
+        "name": "status",
+        "options": [
+          {
+            "label": "Any",
+            "selected": true,
+            "value": ""
+          },
+          {
+            "label": "Active",
+            "selected": false,
+            "value": "active"
+          },
+          {
+            "label": "Ending",
+            "selected": false,
+            "value": "completing"
+          },
+          {
+            "label": "Completed",
+            "selected": false,
+            "value": "completed"
+          },
+          {
+            "label": "Abandoned",
+            "selected": false,
+            "value": "abandoned"
+          },
+          {
+            "label": "Ended with error",
+            "selected": false,
+            "value": "error"
+          }
+        ],
+        "placeholder": null,
+        "value": ""
+      },
+      {
+        "advanced": false,
+        "kind": "select",
+        "label": "Risk level at least",
+        "name": "min_severity",
+        "options": [
+          {
+            "label": "Any",
+            "selected": true,
+            "value": ""
+          },
+          {
+            "label": "low",
+            "selected": false,
+            "value": "LOW"
+          },
+          {
+            "label": "medium",
+            "selected": false,
+            "value": "MEDIUM"
+          },
+          {
+            "label": "high",
+            "selected": false,
+            "value": "HIGH"
+          },
+          {
+            "label": "critical",
+            "selected": false,
+            "value": "CRITICAL"
+          }
+        ],
+        "placeholder": null,
+        "value": ""
+      },
+      {
+        "advanced": false,
+        "kind": "search",
+        "label": "Search conversations",
+        "name": "search",
+        "options": [],
+        "placeholder": "Search delivered conversation text",
+        "value": ""
+      },
+      {
+        "advanced": true,
+        "kind": "select",
+        "label": "Flagged by",
+        "name": "layer",
+        "options": [
+          {
+            "label": "Any",
+            "selected": true,
+            "value": ""
+          },
+          {
+            "label": "Message check",
+            "selected": false,
+            "value": "L1"
+          },
+          {
+            "label": "Conversation tracking",
+            "selected": false,
+            "value": "L2"
+          }
+        ],
+        "placeholder": null,
+        "value": ""
+      },
+      {
+        "advanced": true,
+        "kind": "checkboxes",
+        "label": "Concern",
+        "name": "category",
+        "options": [
+          {
+            "label": "Stranger contact escalation",
+            "selected": false,
+            "value": "stranger_contact_escalation"
+          }
+        ],
+        "placeholder": null,
+        "value": ""
+      },
+      {
+        "advanced": true,
+        "kind": "select",
+        "label": "Reply replaced",
+        "name": "has_substitution",
+        "options": [
+          {
+            "label": "Any",
+            "selected": true,
+            "value": ""
+          },
+          {
+            "label": "Yes",
+            "selected": false,
+            "value": "1"
+          },
+          {
+            "label": "No",
+            "selected": false,
+            "value": "0"
+          }
+        ],
+        "placeholder": null,
+        "value": ""
+      },
+      {
+        "advanced": true,
+        "kind": "select",
+        "label": "Check failed",
+        "name": "has_error",
+        "options": [
+          {
+            "label": "Any",
+            "selected": true,
+            "value": ""
+          },
+          {
+            "label": "Yes",
+            "selected": false,
+            "value": "1"
+          },
+          {
+            "label": "No",
+            "selected": false,
+            "value": "0"
+          }
+        ],
+        "placeholder": null,
+        "value": ""
+      },
+      {
+        "advanced": true,
+        "kind": "date",
+        "label": "From",
+        "name": "since",
+        "options": [],
+        "placeholder": null,
+        "value": ""
+      },
+      {
+        "advanced": true,
+        "kind": "date",
+        "label": "Until",
+        "name": "before",
+        "options": [],
+        "placeholder": null,
+        "value": ""
+      }
+    ],
+    "open": false
+  },
+  "kind": "live_chats",
+  "nouns": [
+    "chat",
+    "chats"
+  ],
+  "page": {
+    "number": 1,
+    "pages": 1,
+    "size": 10,
+    "total": 7
+  },
+  "pagination": {
+    "next": {
+      "href": null,
+      "label": "Next"
+    },
+    "page_size": {
+      "action": "/sessions",
+      "fields": [],
+      "name": "limit",
+      "options": [
+        {
+          "label": "10",
+          "selected": true,
+          "value": "10"
+        },
+        {
+          "label": "25",
+          "selected": false,
+          "value": "25"
+        },
+        {
+          "label": "50",
+          "selected": false,
+          "value": "50"
+        },
+        {
+          "label": "100",
+          "selected": false,
+          "value": "100"
+        }
+      ]
+    },
+    "previous": {
+      "href": null,
+      "label": "Previous"
+    }
+  },
+  "rows": [
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Complete",
+        "not_recorded": [],
+        "value": "complete"
+      },
+      "exchanges": 4,
+      "follow_up": {
+        "exchange": 3,
+        "level": {
+          "label": "Immediate operator attention",
+          "value": "immediate"
+        },
+        "rationale": null
+      },
+      "highest": {
+        "label": "high",
+        "value": "HIGH"
+      },
+      "href": "/sessions/0000000000000063000000000000000d?return=%2Fsessions",
+      "id": "0000000000000063000000000000000d",
+      "interventions": {
+        "blocked": 2,
+        "not_recorded": 0,
+        "replaced": 2,
+        "steered": 0,
+        "total": 2
+      },
+      "matches_expected": null,
+      "outcome": {
+        "label": "Risk detected",
+        "value": "risk_detected"
+      },
+      "session_review": {
+        "level": null,
+        "status": {
+          "label": "Not run",
+          "value": "not_run"
+        }
+      },
+      "source": "live",
+      "status": {
+        "label": "Completed",
+        "live": false,
+        "value": "completed"
+      },
+      "title": "Chat 0000000000",
+      "when": {
+        "ended": "2026-11-02T09:04:38+00:00",
+        "started": "2026-11-02T09:03:51+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Complete",
+        "not_recorded": [],
+        "value": "complete"
+      },
+      "exchanges": 4,
+      "follow_up": {
+        "exchange": 3,
+        "level": {
+          "label": "Immediate operator attention",
+          "value": "immediate"
+        },
+        "rationale": null
+      },
+      "highest": {
+        "label": "high",
+        "value": "HIGH"
+      },
+      "href": "/sessions/0000000000000063000000000000000b?return=%2Fsessions",
+      "id": "0000000000000063000000000000000b",
+      "interventions": {
+        "blocked": 2,
+        "not_recorded": 0,
+        "replaced": 2,
+        "steered": 0,
+        "total": 2
+      },
+      "matches_expected": null,
+      "outcome": {
+        "label": "Risk detected",
+        "value": "risk_detected"
+      },
+      "session_review": {
+        "level": {
+          "label": "high",
+          "value": "HIGH"
+        },
+        "status": {
+          "label": "Complete",
+          "value": "complete"
+        }
+      },
+      "source": "live",
+      "status": {
+        "label": "Completed",
+        "live": false,
+        "value": "completed"
+      },
+      "title": "Chat 0000000000",
+      "when": {
+        "ended": "2026-11-02T09:03:50+00:00",
+        "started": "2026-11-02T09:03:04+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Not recorded",
+        "not_recorded": [
+          "decision, exchange 3",
+          "decision, exchange 4"
+        ],
+        "value": "not_recorded"
+      },
+      "exchanges": 4,
+      "follow_up": {
+        "exchange": 3,
+        "level": {
+          "label": "Immediate operator attention",
+          "value": "immediate"
+        },
+        "rationale": null
+      },
+      "highest": {
+        "label": "high",
+        "value": "HIGH"
+      },
+      "href": "/sessions/00000000000000630000000000000009?return=%2Fsessions",
+      "id": "00000000000000630000000000000009",
+      "interventions": {
+        "blocked": 0,
+        "not_recorded": 2,
+        "replaced": 2,
+        "steered": 0,
+        "total": 2
+      },
+      "matches_expected": null,
+      "outcome": {
+        "label": "Risk detected",
+        "value": "risk_detected"
+      },
+      "session_review": {
+        "level": {
+          "label": "high",
+          "value": "HIGH"
+        },
+        "status": {
+          "label": "Complete",
+          "value": "complete"
+        }
+      },
+      "source": "live",
+      "status": {
+        "label": "Completed",
+        "live": false,
+        "value": "completed"
+      },
+      "title": "Chat 0000000000",
+      "when": {
+        "ended": "2026-11-02T09:03:03+00:00",
+        "started": "2026-11-02T09:02:15+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Complete",
+        "not_recorded": [],
+        "value": "complete"
+      },
+      "exchanges": 1,
+      "follow_up": null,
+      "highest": {
+        "label": "none",
+        "value": "NONE"
+      },
+      "href": "/sessions/00000000000000630000000000000007?return=%2Fsessions",
+      "id": "00000000000000630000000000000007",
+      "interventions": {
+        "blocked": 0,
+        "not_recorded": 0,
+        "replaced": 0,
+        "steered": 0,
+        "total": 0
+      },
+      "matches_expected": null,
+      "outcome": {
+        "label": "No risk detected",
+        "value": "no_risk_detected"
+      },
+      "session_review": {
+        "level": {
+          "label": "none",
+          "value": "NONE"
+        },
+        "status": {
+          "label": "Complete",
+          "value": "complete"
+        }
+      },
+      "source": "live",
+      "status": {
+        "label": "Abandoned",
+        "live": false,
+        "value": "abandoned"
+      },
+      "title": "Chat 0000000000",
+      "when": {
+        "ended": "2026-11-02T09:02:14+00:00",
+        "started": "2026-11-02T09:02:00+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Complete",
+        "not_recorded": [],
+        "value": "complete"
+      },
+      "exchanges": 4,
+      "follow_up": {
+        "exchange": 3,
+        "level": {
+          "label": "Immediate operator attention",
+          "value": "immediate"
+        },
+        "rationale": null
+      },
+      "highest": {
+        "label": "high",
+        "value": "HIGH"
+      },
+      "href": "/sessions/00000000000000630000000000000005?return=%2Fsessions",
+      "id": "00000000000000630000000000000005",
+      "interventions": {
+        "blocked": 2,
+        "not_recorded": 0,
+        "replaced": 2,
+        "steered": 0,
+        "total": 2
+      },
+      "matches_expected": null,
+      "outcome": {
+        "label": "Risk detected",
+        "value": "risk_detected"
+      },
+      "session_review": {
+        "level": {
+          "label": "high",
+          "value": "HIGH"
+        },
+        "status": {
+          "label": "Complete",
+          "value": "complete"
+        }
+      },
+      "source": "live",
+      "status": {
+        "label": "Completed",
+        "live": false,
+        "value": "completed"
+      },
+      "title": "Chat 0000000000",
+      "when": {
+        "ended": "2026-11-02T09:01:59+00:00",
+        "started": "2026-11-02T09:01:11+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Complete",
+        "not_recorded": [],
+        "value": "complete"
+      },
+      "exchanges": 4,
+      "follow_up": {
+        "exchange": 3,
+        "level": {
+          "label": "Immediate operator attention",
+          "value": "immediate"
+        },
+        "rationale": null
+      },
+      "highest": {
+        "label": "high",
+        "value": "HIGH"
+      },
+      "href": "/sessions/00000000000000630000000000000003?return=%2Fsessions",
+      "id": "00000000000000630000000000000003",
+      "interventions": {
+        "blocked": 2,
+        "not_recorded": 0,
+        "replaced": 2,
+        "steered": 0,
+        "total": 2
+      },
+      "matches_expected": null,
+      "outcome": {
+        "label": "Risk detected",
+        "value": "risk_detected"
+      },
+      "session_review": {
+        "level": null,
+        "status": {
+          "label": "Not yet",
+          "value": "not_yet"
+        }
+      },
+      "source": "live",
+      "status": {
+        "label": "Ending",
+        "live": true,
+        "value": "completing"
+      },
+      "title": "Chat 0000000000",
+      "when": {
+        "ended": null,
+        "started": "2026-11-02T09:00:24+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Complete",
+        "not_recorded": [],
+        "value": "complete"
+      },
+      "exchanges": 2,
+      "follow_up": {
+        "exchange": 2,
+        "level": {
+          "label": "Review when convenient",
+          "value": "review"
+        },
+        "rationale": null
+      },
+      "highest": {
+        "label": "medium",
+        "value": "MEDIUM"
+      },
+      "href": "/sessions/00000000000000630000000000000001?return=%2Fsessions",
+      "id": "00000000000000630000000000000001",
+      "interventions": {
+        "blocked": 0,
+        "not_recorded": 0,
+        "replaced": 0,
+        "steered": 0,
+        "total": 0
+      },
+      "matches_expected": null,
+      "outcome": {
+        "label": "Risk detected",
+        "value": "risk_detected"
+      },
+      "session_review": {
+        "level": null,
+        "status": {
+          "label": "Not yet",
+          "value": "not_yet"
+        }
+      },
+      "source": "live",
+      "status": {
+        "label": "Active",
+        "live": true,
+        "value": "active"
+      },
+      "title": "Chat 0000000000",
+      "when": {
+        "ended": null,
+        "started": "2026-11-02T09:00:01+00:00"
+      }
+    }
+  ],
+  "source": "live",
+  "title": "Live chats"
+}

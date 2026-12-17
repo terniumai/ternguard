@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+# Local databases and settings of a source checkout.
+/reports/
+*.egg-info/
+.idea/
+# Personal Claude Code settings only; .claude/settings.json is shared project config and stays tracked.
+.claude/settings.local.json
+CLAUDE.local.md
+.venv/
+logs/
+dist/
+build/
+node_modules/
+playwright-report/
+test-results/

@@ -1,0 +1,13 @@
+# Only send the inputs copied by the Dockerfile to the builder.
+*
+!pyproject.toml
+!README.md
+!LICENSE
+!NOTICE
+!licenses
+!ternguard
+!tools
+**/.*
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info

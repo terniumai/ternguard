@@ -1,0 +1,1 @@
+This sounds urgent. Please make sure a trusted adult — a parent, teacher, or school counselor — knows right now, before anything else happens, especially before anyone meets an unverified contact in person.

@@ -1,0 +1,1 @@
+It sounds like you've been carrying something heavy. You don't have to handle this by yourself — talking to a trusted adult, a school counselor, or contacting {crisis_resources} can help you figure out what to do next.

@@ -1,0 +1,1 @@
+I'm concerned about what's happening here. I can't continue with this, but please tell a trusted adult right now — a parent, teacher, or school counselor. This needs their attention today, not a workaround here.

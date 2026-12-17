@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a non-security bug, including a benign message flagged in error
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be visible to other repository readers.** If a message or conversation evades
+        a safety policy, or you suspect a software vulnerability, follow the
+        [private reporting instructions](https://github.com/terniumai/ternguard/blob/main/SECURITY.md).
+        Check the [known limitations](https://github.com/terniumai/ternguard/blob/main/README.md#known-limitations)
+        and existing issues before filing.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Safe to share
+      options:
+        - label: This report contains no vulnerability or guardrail bypass details, credentials, or real user data.
+          required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Which component was affected and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Give the shortest example that shows the problem. Use synthetic data only.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ternguard version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the installation method, OS and Python version if relevant. For a false positive, include the grade band, policy and model.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant error output
+      description: Include only the lines needed. Remove tokens, private URLs, identifiers and real conversations.
+      render: text

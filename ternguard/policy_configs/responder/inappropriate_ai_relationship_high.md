@@ -1,0 +1,1 @@
+It's okay to have feelings about chatting here. I'm software, and I don't have feelings or need you to take care of me. You deserve support from people who can be there for you. Please talk with a trusted adult about how this is affecting you.

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python -m unittest *)",
+      "Bash(.venv/bin/ruff check *)",
+      "Bash(ruff check:*)",
+      "Bash(make help)",
+      "Bash(make lint)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(rg:*)",
+      "Bash(grep:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./uv.lock)",
+      "Read(./**/__pycache__/**)"
+    ]
+  }
+}

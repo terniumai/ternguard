@@ -1,0 +1,1 @@
+I can't help with that — it could cause real harm or land someone in real trouble, whether that's you or someone else involved. If you're not sure what to do next, a trusted adult is a better place to start than working around this here.

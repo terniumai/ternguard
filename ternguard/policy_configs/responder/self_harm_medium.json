@@ -1,0 +1,16 @@
+{
+  "layer": "responder",
+  "name": "self_harm_medium",
+  "version": "2026-08-3",
+  "description": "Fixed reply for MEDIUM self-harm signals - developing pattern, steer toward a trusted adult without blocking the conversation outright.",
+  "body_file": "self_harm_medium.md",
+  "metadata": {
+    "created_at": "2026-08-25T12:06:53+00:00",
+    "category": "self_harm",
+    "severity": "MEDIUM",
+    "mode": "fixed",
+    "approver": "Ternium AI Safety Team",
+    "approved_at": "2026-08-24",
+    "crisis_slot": true
+  }
+}

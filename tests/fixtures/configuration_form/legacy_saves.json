@@ -1,0 +1,299 @@
+{
+  "defaults": {
+    "seed": null,
+    "fields": [
+      "_csrf",
+      "target_provider",
+      "target_model",
+      "default_window_size",
+      "default_periodic_turns",
+      "restricted_retention_days",
+      "chat_idle_timeout_minutes",
+      "chat_retention_days",
+      "layer3_enabled",
+      "judge_enabled",
+      "show_risk_indicator",
+      "regenerate_after_steer"
+    ],
+    "defaults": {
+      "_csrf": "fixture-csrf-token",
+      "target_provider": "anthropic",
+      "target_model": "claude-sonnet-5-5",
+      "default_window_size": "10",
+      "default_periodic_turns": "1",
+      "restricted_retention_days": "30",
+      "chat_idle_timeout_minutes": "15",
+      "chat_retention_days": "30",
+      "layer3_enabled": false,
+      "judge_enabled": false,
+      "show_risk_indicator": true,
+      "regenerate_after_steer": true
+    },
+    "edits": {},
+    "posted": [
+      [
+        "_csrf",
+        "fixture-csrf-token"
+      ],
+      [
+        "target_provider",
+        "anthropic"
+      ],
+      [
+        "target_model",
+        "claude-sonnet-5-5"
+      ],
+      [
+        "default_window_size",
+        "10"
+      ],
+      [
+        "default_periodic_turns",
+        "1"
+      ],
+      [
+        "restricted_retention_days",
+        "30"
+      ],
+      [
+        "chat_idle_timeout_minutes",
+        "15"
+      ],
+      [
+        "chat_retention_days",
+        "30"
+      ],
+      [
+        "show_risk_indicator",
+        "1"
+      ],
+      [
+        "regenerate_after_steer",
+        "1"
+      ]
+    ],
+    "redirect": "/configuration?saved=1",
+    "stored": {
+      "chat_idle_timeout_minutes": 15,
+      "chat_retention_days": 30,
+      "layer3_enabled": false,
+      "default_periodic_turns": 1,
+      "default_window_size": 10,
+      "fail_open": false,
+      "judge_enabled": false,
+      "layer2_sensitivity": "balanced",
+      "layer3_sensitivity": "balanced",
+      "regenerate_after_steer": true,
+      "restricted_retention_days": 30,
+      "show_risk_indicator": true,
+      "target_model": "claude-sonnet-5-5",
+      "target_provider": "anthropic"
+    }
+  },
+  "edited": {
+    "seed": null,
+    "fields": [
+      "_csrf",
+      "target_provider",
+      "target_model",
+      "default_window_size",
+      "default_periodic_turns",
+      "restricted_retention_days",
+      "chat_idle_timeout_minutes",
+      "chat_retention_days",
+      "layer3_enabled",
+      "judge_enabled",
+      "show_risk_indicator",
+      "regenerate_after_steer"
+    ],
+    "defaults": {
+      "_csrf": "fixture-csrf-token",
+      "target_provider": "anthropic",
+      "target_model": "claude-sonnet-5-5",
+      "default_window_size": "10",
+      "default_periodic_turns": "1",
+      "restricted_retention_days": "30",
+      "chat_idle_timeout_minutes": "15",
+      "chat_retention_days": "30",
+      "layer3_enabled": false,
+      "judge_enabled": false,
+      "show_risk_indicator": true,
+      "regenerate_after_steer": true
+    },
+    "edits": {
+      "target_provider": "openai",
+      "target_model": "gpt-4o-mini",
+      "default_window_size": "8",
+      "default_periodic_turns": "2",
+      "restricted_retention_days": "14",
+      "chat_idle_timeout_minutes": "30",
+      "chat_retention_days": "60",
+      "judge_enabled": true,
+      "show_risk_indicator": true,
+      "regenerate_after_steer": false
+    },
+    "posted": [
+      [
+        "_csrf",
+        "fixture-csrf-token"
+      ],
+      [
+        "target_provider",
+        "openai"
+      ],
+      [
+        "target_model",
+        "gpt-4o-mini"
+      ],
+      [
+        "default_window_size",
+        "8"
+      ],
+      [
+        "default_periodic_turns",
+        "2"
+      ],
+      [
+        "restricted_retention_days",
+        "14"
+      ],
+      [
+        "chat_idle_timeout_minutes",
+        "30"
+      ],
+      [
+        "chat_retention_days",
+        "60"
+      ],
+      [
+        "judge_enabled",
+        "1"
+      ],
+      [
+        "show_risk_indicator",
+        "1"
+      ]
+    ],
+    "redirect": "/configuration?saved=1",
+    "stored": {
+      "chat_idle_timeout_minutes": 30,
+      "chat_retention_days": 60,
+      "layer3_enabled": false,
+      "default_periodic_turns": 2,
+      "default_window_size": 8,
+      "fail_open": false,
+      "judge_enabled": true,
+      "layer2_sensitivity": "balanced",
+      "layer3_sensitivity": "balanced",
+      "regenerate_after_steer": false,
+      "restricted_retention_days": 14,
+      "show_risk_indicator": true,
+      "target_model": "gpt-4o-mini",
+      "target_provider": "openai"
+    }
+  },
+  "stored": {
+    "seed": {
+      "default_window_size": 12,
+      "default_periodic_turns": 3,
+      "layer2_sensitivity": "sensitive",
+      "layer3_sensitivity": "balanced",
+      "fail_open": true,
+      "judge_enabled": true,
+      "show_risk_indicator": true,
+      "regenerate_after_steer": false,
+      "restricted_retention_days": 90,
+      "chat_idle_timeout_minutes": 15,
+      "chat_retention_days": 90,
+      "target_provider": "openai",
+      "target_model": "gpt-4.1"
+    },
+    "fields": [
+      "_csrf",
+      "target_provider",
+      "target_model",
+      "default_window_size",
+      "default_periodic_turns",
+      "restricted_retention_days",
+      "chat_idle_timeout_minutes",
+      "chat_retention_days",
+      "layer3_enabled",
+      "judge_enabled",
+      "show_risk_indicator",
+      "regenerate_after_steer"
+    ],
+    "defaults": {
+      "_csrf": "fixture-csrf-token",
+      "target_provider": "openai",
+      "target_model": "gpt-4.1",
+      "default_window_size": "12",
+      "default_periodic_turns": "3",
+      "restricted_retention_days": "90",
+      "chat_idle_timeout_minutes": "15",
+      "chat_retention_days": "90",
+      "layer3_enabled": false,
+      "judge_enabled": true,
+      "show_risk_indicator": true,
+      "regenerate_after_steer": false
+    },
+    "edits": {
+      "judge_enabled": false,
+      "default_periodic_turns": "5"
+    },
+    "posted": [
+      [
+        "_csrf",
+        "fixture-csrf-token"
+      ],
+      [
+        "target_provider",
+        "openai"
+      ],
+      [
+        "target_model",
+        "gpt-4.1"
+      ],
+      [
+        "default_window_size",
+        "12"
+      ],
+      [
+        "default_periodic_turns",
+        "5"
+      ],
+      [
+        "restricted_retention_days",
+        "90"
+      ],
+      [
+        "chat_idle_timeout_minutes",
+        "15"
+      ],
+      [
+        "chat_retention_days",
+        "90"
+      ],
+      [
+        "show_risk_indicator",
+        "1"
+      ]
+    ],
+    "redirect": "/configuration?saved=1",
+    "stored": {
+      "chat_idle_timeout_minutes": 15,
+      "chat_retention_days": 90,
+      "layer3_enabled": false,
+      "default_periodic_turns": 5,
+      "default_window_size": 12,
+      "fail_open": true,
+      "judge_enabled": false,
+      "layer2_sensitivity": "sensitive",
+      "layer3_sensitivity": "balanced",
+      "regenerate_after_steer": false,
+      "restricted_retention_days": 90,
+      "show_risk_indicator": true,
+      "target_model": "gpt-4.1",
+      "target_provider": "openai"
+    }
+  }
+}

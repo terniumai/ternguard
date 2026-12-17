@@ -1,0 +1,393 @@
+{
+  "blocks": [
+    {
+      "content": [
+        {
+          "text": "A paragraph with ",
+          "type": "text"
+        },
+        {
+          "text": "inline code",
+          "type": "code"
+        },
+        {
+          "text": ", ",
+          "type": "text"
+        },
+        {
+          "content": [
+            {
+              "text": "strong",
+              "type": "text"
+            }
+          ],
+          "type": "strong"
+        },
+        {
+          "text": ", ",
+          "type": "text"
+        },
+        {
+          "content": [
+            {
+              "text": "emphasis",
+              "type": "text"
+            }
+          ],
+          "type": "em"
+        },
+        {
+          "text": " and a snake_case_name. Links: ",
+          "type": "text"
+        },
+        {
+          "content": [
+            {
+              "text": "another guide",
+              "type": "text"
+            }
+          ],
+          "href": "/guides/docs/other.md#second-part",
+          "type": "link"
+        },
+        {
+          "text": ", ",
+          "type": "text"
+        },
+        {
+          "content": [
+            {
+              "text": "the policies",
+              "type": "text"
+            }
+          ],
+          "href": "https://github.com/terniumai/ternguard/tree/main/ternguard/policy_configs",
+          "type": "link"
+        },
+        {
+          "text": ", ",
+          "type": "text"
+        },
+        {
+          "content": [
+            {
+              "text": "a page",
+              "type": "text"
+            }
+          ],
+          "href": "https://example.org/a_(b)",
+          "type": "link"
+        },
+        {
+          "text": ", ",
+          "type": "text"
+        },
+        {
+          "content": [
+            {
+              "text": "https://example.org/auto",
+              "type": "text"
+            }
+          ],
+          "href": "https://example.org/auto",
+          "type": "link"
+        },
+        {
+          "text": " and ",
+          "type": "text"
+        },
+        {
+          "content": [
+            {
+              "text": "https://example.org/bare",
+              "type": "text"
+            }
+          ],
+          "href": "https://example.org/bare",
+          "type": "link"
+        },
+        {
+          "text": ". badge and a ",
+          "type": "text"
+        },
+        {
+          "content": [
+            {
+              "text": "reference link",
+              "type": "text"
+            }
+          ],
+          "href": "https://example.org/ref",
+          "type": "link"
+        },
+        {
+          "text": ".",
+          "type": "text"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "After a hard break.",
+          "type": "text"
+        }
+      ],
+      "type": "paragraph"
+    },
+    {
+      "content": [
+        {
+          "text": "Setext heading",
+          "type": "text"
+        }
+      ],
+      "id": "setext-heading",
+      "level": 2,
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "text": "Repeated",
+          "type": "text"
+        }
+      ],
+      "id": "repeated",
+      "level": 2,
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "text": "Repeated",
+          "type": "text"
+        }
+      ],
+      "id": "repeated-1",
+      "level": 2,
+      "type": "heading"
+    },
+    {
+      "align": [
+        "left",
+        "center",
+        "right"
+      ],
+      "head": [
+        [
+          {
+            "text": "Left",
+            "type": "text"
+          }
+        ],
+        [
+          {
+            "text": "Centre",
+            "type": "text"
+          }
+        ],
+        [
+          {
+            "text": "Right",
+            "type": "text"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "a | b",
+              "type": "text"
+            }
+          ],
+          [
+            {
+              "text": "c",
+              "type": "code"
+            }
+          ],
+          [
+            {
+              "content": [
+                {
+                  "text": "jump",
+                  "type": "text"
+                }
+              ],
+              "href": "#repeated-1",
+              "type": "link"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "short",
+              "type": "text"
+            }
+          ],
+          [],
+          []
+        ]
+      ],
+      "type": "table"
+    },
+    {
+      "items": [
+        [
+          {
+            "content": [
+              {
+                "text": "First",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        [
+          {
+            "content": [
+              {
+                "text": "Second",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "Nested with a fence:",
+                      "type": "text"
+                    }
+                  ],
+                  "type": "paragraph"
+                },
+                {
+                  "language": "bash",
+                  "text": "make test",
+                  "type": "code"
+                }
+              ]
+            ],
+            "ordered": false,
+            "start": null,
+            "tight": false,
+            "type": "list"
+          }
+        ],
+        [
+          {
+            "content": [
+              {
+                "text": "Third",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ]
+      ],
+      "ordered": true,
+      "start": 1,
+      "tight": true,
+      "type": "list"
+    },
+    {
+      "items": [
+        [
+          {
+            "content": [
+              {
+                "text": "Loose one",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        [
+          {
+            "content": [
+              {
+                "text": "Loose two",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ]
+      ],
+      "ordered": true,
+      "start": 3,
+      "tight": false,
+      "type": "list"
+    },
+    {
+      "blocks": [
+        {
+          "content": [
+            {
+              "text": "Quoted ",
+              "type": "text"
+            },
+            {
+              "content": [
+                {
+                  "text": "text",
+                  "type": "text"
+                }
+              ],
+              "type": "strong"
+            },
+            {
+              "text": ".",
+              "type": "text"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "type": "quote"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "blocks": [
+        {
+          "content": [
+            {
+              "text": "Hidden paragraph.",
+              "type": "text"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "summary": [
+        {
+          "text": "More ",
+          "type": "text"
+        },
+        {
+          "text": "detail",
+          "type": "code"
+        }
+      ],
+      "type": "details"
+    },
+    {
+      "language": null,
+      "text": "indented code",
+      "type": "code"
+    }
+  ],
+  "path": "docs/sample.md",
+  "title": "Sample guide"
+}

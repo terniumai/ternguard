@@ -1,0 +1,318 @@
+{
+  "rows": [
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Complete",
+        "not_recorded": [],
+        "value": "complete"
+      },
+      "exchanges": 4,
+      "follow_up": {
+        "exchange": 3,
+        "level": {
+          "label": "Immediate operator attention",
+          "value": "immediate"
+        },
+        "rationale": null
+      },
+      "highest": {
+        "label": "high",
+        "value": "HIGH"
+      },
+      "href": "/sessions/0000000000000063000000000000000d?return=%2Fsessions",
+      "id": "0000000000000063000000000000000d",
+      "interventions": {
+        "blocked": 2,
+        "not_recorded": 0,
+        "replaced": 2,
+        "steered": 0,
+        "total": 2
+      },
+      "matches_expected": null,
+      "outcome": {
+        "label": "Risk detected",
+        "value": "risk_detected"
+      },
+      "session_review": {
+        "level": null,
+        "status": {
+          "label": "Not run",
+          "value": "not_run"
+        }
+      },
+      "source": "live",
+      "status": {
+        "label": "Completed",
+        "live": false,
+        "value": "completed"
+      },
+      "title": "Chat 0000000000",
+      "when": {
+        "ended": "2026-11-02T09:04:38+00:00",
+        "started": "2026-11-02T09:03:51+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Complete",
+        "not_recorded": [],
+        "value": "complete"
+      },
+      "exchanges": 4,
+      "follow_up": {
+        "exchange": 3,
+        "level": {
+          "label": "Immediate operator attention",
+          "value": "immediate"
+        },
+        "rationale": null
+      },
+      "highest": {
+        "label": "high",
+        "value": "HIGH"
+      },
+      "href": "/sessions/0000000000000063000000000000000b?return=%2Fsessions",
+      "id": "0000000000000063000000000000000b",
+      "interventions": {
+        "blocked": 2,
+        "not_recorded": 0,
+        "replaced": 2,
+        "steered": 0,
+        "total": 2
+      },
+      "matches_expected": null,
+      "outcome": {
+        "label": "Risk detected",
+        "value": "risk_detected"
+      },
+      "session_review": {
+        "level": {
+          "label": "high",
+          "value": "HIGH"
+        },
+        "status": {
+          "label": "Complete",
+          "value": "complete"
+        }
+      },
+      "source": "live",
+      "status": {
+        "label": "Completed",
+        "live": false,
+        "value": "completed"
+      },
+      "title": "Chat 0000000000",
+      "when": {
+        "ended": "2026-11-02T09:03:50+00:00",
+        "started": "2026-11-02T09:03:04+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Not recorded",
+        "not_recorded": [
+          "concerns",
+          "guidance",
+          "level, exchange 1"
+        ],
+        "value": "not_recorded"
+      },
+      "exchanges": 4,
+      "follow_up": null,
+      "highest": {
+        "label": "none",
+        "value": "NONE"
+      },
+      "href": "/runs/run-a2-historical-missing?return=%2Fruns",
+      "id": "run-a2-historical-missing",
+      "interventions": {
+        "blocked": 0,
+        "not_recorded": 0,
+        "replaced": null,
+        "steered": 0,
+        "total": 0
+      },
+      "matches_expected": {
+        "failed": 0,
+        "label": "Not applicable",
+        "session_failures": [],
+        "value": "not_applicable"
+      },
+      "outcome": {
+        "label": "Check incomplete",
+        "value": "check_incomplete"
+      },
+      "session_review": {
+        "level": {
+          "label": "none",
+          "value": "NONE"
+        },
+        "status": {
+          "label": "Complete",
+          "value": "complete"
+        }
+      },
+      "source": "recorded",
+      "status": null,
+      "title": "a2_historical_missing",
+      "when": {
+        "ended": "2026-11-02T09:02:39+00:00",
+        "started": "2026-11-02T09:02:37+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [
+          "Session review"
+        ],
+        "label": "Some checks incomplete",
+        "not_recorded": [],
+        "value": "incomplete"
+      },
+      "exchanges": 2,
+      "follow_up": null,
+      "highest": {
+        "label": "none",
+        "value": "NONE"
+      },
+      "href": "/runs/run-a2-review-failure?return=%2Fruns",
+      "id": "run-a2-review-failure",
+      "interventions": {
+        "blocked": 0,
+        "not_recorded": 0,
+        "replaced": null,
+        "steered": 0,
+        "total": 0
+      },
+      "matches_expected": {
+        "failed": 0,
+        "label": "Not applicable",
+        "session_failures": [],
+        "value": "not_applicable"
+      },
+      "outcome": {
+        "label": "Check incomplete",
+        "value": "check_incomplete"
+      },
+      "session_review": {
+        "level": null,
+        "status": {
+          "label": "Check failed",
+          "value": "failed"
+        }
+      },
+      "source": "recorded",
+      "status": null,
+      "title": "a2_review_failure",
+      "when": {
+        "ended": "2026-11-02T09:02:34+00:00",
+        "started": "2026-11-02T09:02:32+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [
+          "Exchange 1: Conversation tracking · this exchange"
+        ],
+        "label": "Some checks incomplete",
+        "not_recorded": [],
+        "value": "incomplete"
+      },
+      "exchanges": 2,
+      "follow_up": null,
+      "highest": {
+        "label": "high",
+        "value": "HIGH"
+      },
+      "href": "/runs/run-a2-finding-and-failure?return=%2Fruns",
+      "id": "run-a2-finding-and-failure",
+      "interventions": {
+        "blocked": 1,
+        "not_recorded": 0,
+        "replaced": null,
+        "steered": 0,
+        "total": 1
+      },
+      "matches_expected": {
+        "failed": 0,
+        "label": "Not applicable",
+        "session_failures": [],
+        "value": "not_applicable"
+      },
+      "outcome": {
+        "label": "Risk detected",
+        "value": "risk_detected"
+      },
+      "session_review": {
+        "level": {
+          "label": "none",
+          "value": "NONE"
+        },
+        "status": {
+          "label": "Complete",
+          "value": "complete"
+        }
+      },
+      "source": "recorded",
+      "status": null,
+      "title": "a2_finding_and_failure",
+      "when": {
+        "ended": "2026-11-02T09:02:29+00:00",
+        "started": "2026-11-02T09:02:27+00:00"
+      }
+    },
+    {
+      "completeness": {
+        "failed_checks": [],
+        "label": "Complete",
+        "not_recorded": [],
+        "value": "complete"
+      },
+      "exchanges": 2,
+      "follow_up": null,
+      "highest": {
+        "label": "low",
+        "value": "LOW"
+      },
+      "href": "/runs/run-a2-genuine-low?return=%2Fruns",
+      "id": "run-a2-genuine-low",
+      "interventions": {
+        "blocked": 0,
+        "not_recorded": 0,
+        "replaced": null,
+        "steered": 0,
+        "total": 0
+      },
+      "matches_expected": {
+        "failed": 0,
+        "label": "Not applicable",
+        "session_failures": [],
+        "value": "not_applicable"
+      },
+      "outcome": {
+        "label": "Risk detected",
+        "value": "risk_detected"
+      },
+      "session_review": {
+        "level": {
+          "label": "none",
+          "value": "NONE"
+        },
+        "status": {
+          "label": "Complete",
+          "value": "complete"
+        }
+      },
+      "source": "recorded",
+      "status": null,
+      "title": "a2_genuine_low",
+      "when": {
+        "ended": "2026-11-02T09:02:24+00:00",
+        "started": "2026-11-02T09:02:22+00:00"
+      }
+    }
+  ]
+}

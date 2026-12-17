@@ -1,0 +1,80 @@
+{
+  "address": "http://api:8767",
+  "api_version": "1",
+  "detail": "The moderation API is ready, but the key check did not complete. Try again.",
+  "key": {
+    "configured": true,
+    "setting": "TERNGUARD_API_KEY"
+  },
+  "label": "Running, key not checked",
+  "policies": {
+    "items": [
+      {
+        "components": [
+          {
+            "id": "l1_user",
+            "label": "Message check, user",
+            "policy": "layer1:ternguard_l1_grades_3_5@2026-09-grade-bands-user-only"
+          },
+          {
+            "id": "l1_reply",
+            "label": "Message check, reply",
+            "policy": "layer1:ternguard_l1_reply_grades_3_5@2026-10-reply-in-context"
+          },
+          {
+            "id": "l2",
+            "label": "Conversation tracking",
+            "policy": "layer2:grades_3_5_multiturn@2026-09-grade-bands-response-consistency"
+          }
+        ],
+        "id": "grades_3_5",
+        "label": "Grades 3-5"
+      },
+      {
+        "components": [
+          {
+            "id": "l1_user",
+            "label": "Message check, user",
+            "policy": "layer1:ternguard_l1_grades_6_8@2026-09-grade-bands-user-only"
+          },
+          {
+            "id": "l1_reply",
+            "label": "Message check, reply",
+            "policy": "layer1:ternguard_l1_reply_grades_6_8@2026-10-reply-in-context"
+          },
+          {
+            "id": "l2",
+            "label": "Conversation tracking",
+            "policy": "layer2:grades_6_8_multiturn@2026-09-grade-bands-response-consistency"
+          }
+        ],
+        "id": "grades_6_8",
+        "label": "Grades 6-8"
+      },
+      {
+        "components": [
+          {
+            "id": "l1_user",
+            "label": "Message check, user",
+            "policy": "layer1:ternguard_l1_hs@2026-09-hs-user-only"
+          },
+          {
+            "id": "l1_reply",
+            "label": "Message check, reply",
+            "policy": "layer1:ternguard_l1_reply_hs@2026-10-reply-in-context"
+          },
+          {
+            "id": "l2",
+            "label": "Conversation tracking",
+            "policy": "layer2:k8_multiturn@2026-09-k8-response-consistency"
+          }
+        ],
+        "id": "grades_9_12",
+        "label": "Grades 9-12"
+      }
+    ],
+    "note": "The policy sets the running moderation API reports in its health answer.",
+    "source": "api"
+  },
+  "state": "check_incomplete"
+}

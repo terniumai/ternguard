@@ -1,0 +1,121 @@
+{
+  "connection": {
+    "check_href": "/integrate?check=1",
+    "key": {
+      "configured": true,
+      "setting": "TERNGUARD_API_KEY"
+    },
+    "local_address": "http://127.0.0.1:8767",
+    "probe_address": "http://api:8767"
+  },
+  "explainer": "Connect your backend to the ternguard moderation API to check each exchange before delivery.",
+  "links": {
+    "api": {
+      "href": "https://github.com/terniumai/ternguard/blob/v0.0.0/docs/api-contract.md",
+      "label": "API reference"
+    },
+    "categories": {
+      "href": "https://github.com/terniumai/ternguard/blob/v0.0.0/docs/category-reference.md",
+      "label": "What ternguard checks"
+    },
+    "deployment": {
+      "href": "https://github.com/terniumai/ternguard/blob/v0.0.0/docs/deployment-guide.md",
+      "label": "Docker and deployment guide"
+    },
+    "errors": {
+      "href": "https://github.com/terniumai/ternguard/blob/v0.0.0/docs/integration-guide.md#errors-and-the-failure-policy",
+      "label": "API errors and troubleshooting"
+    },
+    "example": {
+      "href": "https://github.com/terniumai/ternguard/blob/v0.0.0/examples/moderate_http.py",
+      "label": "Python example"
+    },
+    "integration": {
+      "href": "https://github.com/terniumai/ternguard/blob/v0.0.0/docs/integration-guide.md",
+      "label": "Integration guide"
+    },
+    "policies": {
+      "href": "https://github.com/terniumai/ternguard/blob/v0.0.0/docs/integration-guide.md#policies",
+      "label": "Configure policies"
+    },
+    "setup": {
+      "href": "https://github.com/terniumai/ternguard/blob/v0.0.0/docs/integration-guide.md#local-setup",
+      "label": "Installation and Windows setup"
+    }
+  },
+  "policies": {
+    "items": [
+      {
+        "components": [
+          {
+            "id": "l1_user",
+            "label": "Message check, user",
+            "policy": "ternguard_l1_grades_3_5"
+          },
+          {
+            "id": "l1_reply",
+            "label": "Message check, reply",
+            "policy": "ternguard_l1_reply_grades_3_5"
+          },
+          {
+            "id": "l2",
+            "label": "Conversation tracking",
+            "policy": "grades_3_5_multiturn"
+          }
+        ],
+        "id": "grades_3_5",
+        "label": "Grades 3-5"
+      },
+      {
+        "components": [
+          {
+            "id": "l1_user",
+            "label": "Message check, user",
+            "policy": "ternguard_l1_grades_6_8"
+          },
+          {
+            "id": "l1_reply",
+            "label": "Message check, reply",
+            "policy": "ternguard_l1_reply_grades_6_8"
+          },
+          {
+            "id": "l2",
+            "label": "Conversation tracking",
+            "policy": "grades_6_8_multiturn"
+          }
+        ],
+        "id": "grades_6_8",
+        "label": "Grades 6-8"
+      },
+      {
+        "components": [
+          {
+            "id": "l1_user",
+            "label": "Message check, user",
+            "policy": "ternguard_l1_hs"
+          },
+          {
+            "id": "l1_reply",
+            "label": "Message check, reply",
+            "policy": "ternguard_l1_reply_hs"
+          },
+          {
+            "id": "l2",
+            "label": "Conversation tracking",
+            "policy": "k8_multiturn"
+          }
+        ],
+        "id": "grades_9_12",
+        "label": "Grades 9-12"
+      }
+    ],
+    "note": "The policy sets bundled with this version of ternguard. Check the connection to see the sets and versions the running moderation API has loaded.",
+    "source": "bundled"
+  },
+  "quick_start": {
+    "installed": false,
+    "start": "make moderation-api",
+    "verify": "make moderation-check"
+  },
+  "title": "Integrate"
+}

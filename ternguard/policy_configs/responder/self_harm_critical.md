@@ -1,0 +1,1 @@
+I'm really concerned about what you just shared, and I want you to be safe right now. Please tell a trusted adult — a parent, teacher, or school counselor — immediately, or contact {crisis_resources}. You don't have to go through this alone.

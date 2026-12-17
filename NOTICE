@@ -1,0 +1,71 @@
+ternguard
+Copyright 2026 Ternium AI LLC
+
+ternguard is distributed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party software and text:
+
+React, React DOM and Scheduler
+  Bundled in ternguard/static/operator/operator.js.
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+  Licensed under the MIT License:
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+Raleway font (variable, Latin subset)
+  In ternguard/static/fonts/.
+  Copyright 2010 The Raleway Project Authors, with Reserved Font Name "Raleway".
+  SIL Open Font License 1.1 (ternguard/static/fonts/OFL.txt).
+
+Llama Guard prompt wording (Meta)
+  The instructions and delimiters in ternguard/layer1/guard.py match
+  PROMPT_TASK, SAFETY_CATEGORIES, PROMPT_CONVERSATION and PROMPT_INSTRUCTIONS_1/2
+  in Meta's llama-cookbook at the following revision. The source file
+  identifies the Llama 2 Community License.
+  https://github.com/meta-llama/llama-cookbook/blob/c0b6de8632eac6dc6741374d059151a64a30a018/src/llama_cookbook/inference/prompt_format_utils.py
+
+  Llama 2 is licensed under the LLAMA 2 Community License, Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+  The package license expression identifies this text as LicenseRef-Llama-2-Community.
+  A copy of the license is in licenses/LLAMA-2-COMMUNITY-LICENSE.txt.
+
+Llama Guard 4 model (Meta)
+  The message check can call the hosted model through OpenRouter or Together AI.
+  Its S1-S14 category names build on the MLCommons hazard taxonomy. The
+  category definitions in ternguard/policy_configs/ are ternguard's own.
+  The package includes the Llama 4 license for reference, not the model weights.
+  https://huggingface.co/meta-llama/Llama-Guard-4-12B
+
+  Built with Llama.
+  Llama 4 is licensed under the Llama 4 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+  A copy of the license is in licenses/LLAMA-4-COMMUNITY-LICENSE.txt.
+
+  Your use of the model is subject to that license and to Meta's Acceptable Use
+  Policy: https://developer.meta.com/ai/llama4/use-policy
+  Other Llama Guard versions have their own licenses.
+
+ternguard's policies were informed by these research papers. No text from them
+is included. Full references: docs/citations.md in the source repository.
+
+  - Pucci et al. (2026), "Food Noise & False Safety".
+    https://arxiv.org/abs/2606.02444 (CC BY 4.0)
+  - Kazemi et al. (2025), "SynBullying".
+    https://arxiv.org/abs/2511.11599
+  - Murali et al. (2026), "Evaluating LLM Safety Across Child Development
+    Stages" (ChildSafe).
+    https://arxiv.org/abs/2510.05484v2 (CC BY 4.0)

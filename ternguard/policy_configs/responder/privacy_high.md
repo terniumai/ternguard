@@ -1,0 +1,1 @@
+I'm not able to help with that. Personal details — like names, addresses, schools, or photos — deserve real care, whether they're yours or someone else's. Please check with a parent, teacher, or trusted adult about what's going on before this goes any further.

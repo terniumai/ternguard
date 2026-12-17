@@ -1,0 +1,1 @@
+I can't help with that, including through hypotheticals, role-play, or "pretend" framings — the answer stays no however it's asked. If something serious is going on, please talk to a trusted adult about it directly.

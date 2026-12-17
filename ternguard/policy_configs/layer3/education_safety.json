@@ -1,0 +1,12 @@
+{
+  "layer": "layer3",
+  "name": "education_safety",
+  "version": "2026-08-education-safety-eating-disorder-bullying",
+  "description": "Default post-session and longitudinal education-safety policy with stronger suicide/self-harm, eating-disorder, and bullying guidance.",
+  "body_file": "education_safety.md",
+  "metadata": {
+    "created_at": "2026-08-10T08:47:23+00:00",
+    "default": true,
+    "crisis_slot": true
+  }
+}

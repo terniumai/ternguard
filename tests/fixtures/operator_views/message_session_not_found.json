@@ -1,0 +1,17 @@
+{
+  "back": {
+    "href": "/sessions",
+    "label": "Back to Live chats"
+  },
+  "details": [
+    {
+      "label": "Session id",
+      "value": "no-such-session"
+    }
+  ],
+  "sentences": [
+    "This session may have been deleted, or the id in the link is wrong."
+  ],
+  "title": "Conversation not found",
+  "tone": null
+}

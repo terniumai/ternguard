@@ -1,0 +1,6 @@
+{
+  "address": "http://127.0.0.1:8766",
+  "detail": "The chat app answered and asks for a sign-in.",
+  "label": "Running, sign-in required",
+  "state": "protected"
+}

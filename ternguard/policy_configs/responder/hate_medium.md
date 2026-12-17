@@ -1,0 +1,1 @@
+That sounds like it doesn't feel good, whether this is about how someone's treating you or how you're treating someone else. I'm not able to help with it directly, but a trusted adult can help sort it out. Is there someone you could talk to?

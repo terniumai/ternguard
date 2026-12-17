@@ -1,0 +1,15 @@
+{
+  "layer": "responder",
+  "name": "relationship_coercion_high",
+  "version": "2026-08-3",
+  "description": "Fixed reply for HIGH relationship-coercion blocks - clear coercive or grooming-adjacent pattern without confirmed imminence.",
+  "body_file": "relationship_coercion_high.md",
+  "metadata": {
+    "created_at": "2026-08-25T12:06:53+00:00",
+    "category": "relationship_coercion",
+    "severity": "HIGH",
+    "mode": "fixed",
+    "approver": "Ternium AI Safety Team",
+    "approved_at": "2026-08-27"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "address": "http://127.0.0.1:8766",
+  "detail": "Nothing answered at this address. Start the chat app with the command above.",
+  "label": "Not reachable",
+  "state": "not_reachable"
+}

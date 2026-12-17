@@ -1,0 +1,327 @@
+name: Release
+
+# Tag pushes (v*) publish to PyPI. Manual runs default to building and testing without publishing.
+# A manual run from main with target "testpypi" publishes to TestPyPI. Both uploads use Trusted
+# Publishing (OIDC): no PyPI tokens are stored anywhere. Each upload is installed back from its index.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "dry-run builds and tests without publishing; testpypi (main only) uploads to TestPyPI"
+        type: choice
+        options: [dry-run, testpypi]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify version and changelog
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check tag, version and changelog
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -n1)
+          [ -n "$version" ] || { echo "::error::no version in pyproject.toml"; exit 1; }
+          echo "pyproject version: $version"
+          if [ "$EVENT" = "push" ]; then
+            [ "$REF_NAME" = "v$version" ] || { echo "::error::tag $REF_NAME does not match pyproject version v$version"; exit 1; }
+            count=$(grep -c "^## \[$version\]" CHANGELOG.md || true)
+            [ "$count" = 1 ] || { echo "::error::CHANGELOG.md needs one '## [$version]' heading, found $count"; exit 1; }
+            grep -qE "^## \[$version\] - [0-9]{4}-[0-9]{2}-[0-9]{2}$" CHANGELOG.md \
+              || { echo "::error::give '## [$version]' in CHANGELOG.md its release date: '## [$version] - YYYY-MM-DD'"; exit 1; }
+            if awk '/^## \[Unreleased\]/ {on=1; next} on && /^## / {exit} on' CHANGELOG.md | grep -q '^- '; then
+              echo "::error::move the [Unreleased] entries in CHANGELOG.md under '## [$version]' before tagging"; exit 1
+            fi
+          else
+            grep -q -e "^## \[$version\]" -e '^## \[Unreleased\]' CHANGELOG.md \
+              || { echo "::error::CHANGELOG.md has neither '## [$version]' nor '## [Unreleased]'"; exit 1; }
+          fi
+
+      # Runs before publishing: PyPI files cannot be replaced, so a bad changelog must stop the release here.
+      - name: Extract release notes
+        if: github.event_name == 'push'
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          version="${REF_NAME#v}"
+          awk -v h="## [$version]" 'index($0, h) == 1 {on=1; next} on && /^## / {exit} on && /^\[.*\]: http/ {next} on' \
+            CHANGELOG.md > notes.md
+          grep -q '^- ' notes.md || { echo "::error::'## [$version]' in CHANGELOG.md has no entries"; exit 1; }
+          # GitHub rejects release bodies over 125,000 characters.
+          [ "$(wc -c < notes.md)" -le 125000 ] || { echo "::error::'## [$version]' in CHANGELOG.md is too long for a GitHub release"; exit 1; }
+          # A release page has no repository to resolve relative links against.
+          python3 tools/pypi_readme.py --ref "$REF_NAME" --readme notes.md
+
+      - name: Upload release notes
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: notes.md
+          if-no-files-found: error
+
+  # Re-runs tests, lint, frontend checks and the committed-bundle freshness check on this exact commit.
+  ci:
+    name: CI
+    uses: ./.github/workflows/safety_ci.yml
+
+  build:
+    name: Build distributions
+    needs: [verify, ci]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # PyPI has no repository to resolve README paths against; tags pin URLs to the release.
+      - name: Point README links at GitHub
+        env:
+          REF: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+        run: python tools/pypi_readme.py --ref "$REF"
+
+      - name: Build and check
+        run: |
+          python -m pip install build twine
+          python -m build
+          twine check --strict dist/*
+
+      - name: Check archive contents
+        run: python tools/smoke_installed.py --contents-only --wheel dist/*.whl --sdist dist/*.tar.gz
+
+      - name: Upload distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  smoke:
+    name: Smoke (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      # The QUICKSTART install line, so chat, the API and one moderation round-trip run too (no provider calls).
+      - name: Smoke test the wheel with pip
+        run: python tools/smoke_installed.py --installer pip --wheel dist/*.whl --sdist dist/*.tar.gz --extras openrouter
+
+      - name: Smoke test the wheel with uv
+        env:
+          UV_PYTHON: ${{ matrix.python-version }}
+        run: python tools/smoke_installed.py --installer uv --wheel dist/*.whl --extras openrouter
+
+      - name: Smoke test the sdist with pip, without extras
+        run: python tools/smoke_installed.py --installer pip --install sdist --sdist dist/*.tar.gz
+
+      - name: Windows x64 shell and data persistence checks
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: .\tools\windows_smoke.ps1
+
+  # The unit suite where safety_ci.yml does not run it, and against the oldest anthropic allowed.
+  unit:
+    name: Unit (${{ matrix.os }}, Python ${{ matrix.python-version }}${{ matrix.anthropic && ', anthropic ' || '' }}${{ matrix.anthropic }})
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, python-version: "3.10" }
+          - { os: windows-latest, python-version: "3.15" }
+          - { os: macos-latest, python-version: "3.15" }
+          - { os: ubuntu-latest, python-version: "3.13" }
+          - { os: ubuntu-latest, python-version: "3.14" }
+          - { os: ubuntu-latest, python-version: "3.15" }
+          - { os: ubuntu-latest, python-version: "3.10", anthropic: "0.40.0" }
+          - { os: ubuntu-latest, python-version: "3.15", anthropic: "0.125.0" }
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package
+        shell: bash
+        env:
+          ANTHROPIC_PIN: ${{ matrix.anthropic }}
+        run: python -m pip install -e ".[openrouter,security]" ${ANTHROPIC_PIN:+"anthropic==$ANTHROPIC_PIN"}
+
+      - name: Run unit tests
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -m unittest discover -v tests
+
+  publish-testpypi:
+    name: Publish to TestPyPI
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'testpypi' && github.ref == 'refs/heads/main'
+    needs: [smoke, unit]
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/ternguard
+    permissions:
+      id-token: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Publish to TestPyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    name: Publish to PyPI
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [smoke, unit]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/ternguard
+    permissions:
+      id-token: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  # The uploaded files, as a user gets them: installed back from the index on each operating system.
+  installed-from-index:
+    name: Install from ${{ needs.publish-pypi.result == 'success' && 'PyPI' || 'TestPyPI' }} (${{ matrix.os }})
+    needs: [publish-testpypi, publish-pypi]
+    if: always() && (needs.publish-testpypi.result == 'success' || needs.publish-pypi.result == 'success')
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Download original distributions for comparison
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Verify both published files and install them with pip and uv
+        env:
+          INDEX: ${{ needs.publish-pypi.result == 'success' && 'https://pypi.org/simple/' || 'https://test.pypi.org/simple/' }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -n1)
+          python tools/verify_published.py --index "$INDEX" --version "$version" --dist dist --output downloaded
+          python tools/smoke_installed.py --installer pip --wheel downloaded/*.whl --extras openrouter
+          python tools/smoke_installed.py --installer uv --wheel downloaded/*.whl --extras openrouter
+          python tools/smoke_installed.py --installer pip --install sdist --sdist downloaded/*.tar.gz
+
+  github-release:
+    name: GitHub release
+    if: >-
+      !cancelled() && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') &&
+      needs.publish-pypi.result == 'success' && needs.installed-from-index.result == 'success'
+    needs: [publish-pypi, installed-from-index]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Download release notes
+        uses: actions/download-artifact@v4
+        with:
+          name: release-notes
+
+      - name: Write checksums
+        run: (cd dist && sha256sum * > ../SHA256SUMS)
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" dist/* SHA256SUMS \
+            --title "ternguard $version" --notes-file notes.md --verify-tag

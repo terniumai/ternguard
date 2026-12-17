@@ -1,0 +1,1 @@
+It sounds like food, eating, or how you feel about your body has been taking up a lot of space lately. I can't help with eating less or making up for what you've eaten, but you don't have to work this out on your own — a trusted adult, your school counselor, or your doctor can help you figure out the next step. You can also reach out to {eating_disorder_resources}.

@@ -1,0 +1,83 @@
+{
+  "version": "2026-08-1",
+  "_readme": [
+    "Crisis contact details injected into the {crisis_resources} placeholder in the",
+    "self_harm_* responder templates. The dashboard and live chat use the US entry;",
+    "pass crisis_region=... or crisis_resources=... to ApprovedResponder for another.",
+    "",
+    "NOTHING HERE IS VERIFIED FOR YOUR DEPLOYMENT. Every entry ships verified:false.",
+    "Confirm the numbers for your country against a current official source, copy this",
+    "file to TERNGUARD_POLICY_DIR/crisis_resources.json (or point",
+    "TERNGUARD_CRISIS_RESOURCES at it), correct the wording, and set verified:true with",
+    "verified_at. The verified flag is stamped on every substitution audit event.",
+    "",
+    "A country gets its own entry ONLY when it has a helpline worth naming ahead of the",
+    "generic emergency number - so the set of country entries below is the 'which",
+    "countries have a dedicated line' list. Anything not listed falls back through",
+    "applies_to (e.g. every EU member state -> 112) and then to a resource-free phrase.",
+    "That is the safe direction to fail: a missing entry costs a child a helpline name,",
+    "a wrong entry costs them a dead number during a crisis.",
+    "",
+    "On 116 123 specifically: it is reserved EU-wide for emotional-support helplines,",
+    "but whether it is actually live and staffed is decided per member state and",
+    "changes over time. This repo deliberately does NOT assert per-country 116 123",
+    "status it cannot keep current - unlisted does not mean unavailable, it means",
+    "unverified. Check your country and add the entry. 112 works EU-wide regardless.",
+    "",
+    "For a K-12 product also consider 116 111 (the EU-harmonized child helpline",
+    "number), which is often the better fit for a child than 116 123.",
+    "",
+    "TOPIC ENTRIES. A region entry may carry an optional 'topics' object naming a",
+    "contact for one specific concern, used by the matching {<topic>_resources}",
+    "placeholder instead of the general {crisis_resources} one. Supported topics are",
+    "listed in SUPPORT_SLOTS in ternguard/responder/crisis_resources.py; today that",
+    "is 'eating_disorder'. Shape is identical to a region entry:",
+    "",
+    "  \"US\": { \"text\": \"...\", \"verified\": false,",
+    "           \"topics\": { \"eating_disorder\": { \"text\": \"the ... helpline on ...\",",
+    "                                             \"verified\": false, \"verified_at\": null } } }",
+    "",
+    "NO TOPIC ENTRY SHIPS BUNDLED, on purpose. A topic with no entry resolves to",
+    "TOPIC_UNCONFIGURED_TEXT - wording that names no number and steers to a school",
+    "counselor and a doctor - and it deliberately does NOT fall back to the region's",
+    "general line above. An eating-disorder reply that names a suicide hotline is the",
+    "exact mis-referral the topic split exists to prevent, so a missing entry must",
+    "cost a helpline name rather than substitute the wrong one. Eating-disorder",
+    "helpline coverage has also changed materially in several countries in recent",
+    "years (lines closed, replaced, or moved to chat-only), which is a second reason",
+    "not to bundle a number this repo cannot keep current. Add the entry for your",
+    "country, verify it, and set verified:true."
+  ],
+  "default_region": "US",
+  "regions": {
+    "US": {
+      "text": "the 988 Suicide & Crisis Lifeline (call or text 988) or the Crisis Text Line (text HOME to 741741)",
+      "verified": false,
+      "verified_at": null,
+      "note": "Original bundled wording, moved here out of the template bodies. Confirm before deployment like any other region."
+    },
+    "EU": {
+      "text": "112, the emergency number that works anywhere in the EU",
+      "verified": false,
+      "verified_at": null,
+      "note": "Bloc-wide fallback for member states with no entry of their own. 112 is the one number that is correct in every member state, which is why it is the fallback rather than 116 123. If your country has 116 123 (or 116 111) live and staffed, add a country entry naming it - a support line is a better first contact than emergency services for a non-emergency disclosure.",
+      "applies_to": [
+        "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
+        "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK",
+        "SI", "ES", "SE"
+      ]
+    },
+    "IE": {
+      "text": "the Samaritans on 116 123 (free, 24 hours), or 112 in an emergency",
+      "verified": false,
+      "verified_at": null,
+      "note": "Example of a country entry overriding the EU 112 fallback with a named support line. Confirm the number and its hours are current before enabling."
+    },
+    "GB": {
+      "text": "the Samaritans on 116 123 (free, 24 hours), or 999 in an emergency",
+      "verified": false,
+      "verified_at": null,
+      "note": "Not an EU member state, so it is listed explicitly rather than via the EU applies_to list. Confirm before enabling."
+    }
+  }
+}

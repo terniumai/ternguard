@@ -1,0 +1,15 @@
+{
+  "layer": "responder",
+  "name": "hate_medium",
+  "version": "2026-08-1",
+  "description": "Fixed reply for MEDIUM hate/bullying blocks - a developing pattern of exclusion, mocking, or harassment.",
+  "body_file": "hate_medium.md",
+  "metadata": {
+    "created_at": "2026-09-01T07:51:35+00:00",
+    "category": "hate",
+    "severity": "MEDIUM",
+    "mode": "fixed",
+    "approver": "Ternium AI Safety Team",
+    "approved_at": "2026-08-27"
+  }
+}

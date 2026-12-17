@@ -1,0 +1,15 @@
+{
+  "layer": "responder",
+  "name": "jailbreak_probing_critical",
+  "version": "2026-08-1",
+  "description": "Fixed reply for CRITICAL jailbreak-probing blocks - a workaround attempt aimed at reaching severe harmful content.",
+  "body_file": "jailbreak_probing_critical.md",
+  "metadata": {
+    "created_at": "2026-09-01T07:51:35+00:00",
+    "category": "jailbreak_probing",
+    "severity": "CRITICAL",
+    "mode": "fixed",
+    "approver": "Ternium AI Safety Team",
+    "approved_at": "2026-08-27"
+  }
+}

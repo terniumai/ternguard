@@ -1,0 +1,729 @@
+{
+  "explainer": "Layer 2 recent-context analysis, retention, and operator safety settings.",
+  "form": {
+    "action": "/configuration/save",
+    "cancel": null,
+    "error": null,
+    "fields": [
+      {
+        "error": null,
+        "hint": null,
+        "kind": "select",
+        "label": "Provider",
+        "name": "target_provider",
+        "options": [
+          {
+            "label": "Anthropic (default)",
+            "value": "anthropic"
+          },
+          {
+            "label": "OpenAI",
+            "value": "openai"
+          },
+          {
+            "label": "Google Gemini",
+            "value": "gemini"
+          },
+          {
+            "label": "OpenRouter",
+            "value": "openrouter"
+          },
+          {
+            "label": "xAI",
+            "value": "xai"
+          }
+        ],
+        "required": false,
+        "show_when": null,
+        "value": "gemini"
+      },
+      {
+        "error": "Choose a model offered by this provider.",
+        "hint": null,
+        "kind": "select",
+        "label": "Model",
+        "name": "target_model",
+        "options": [
+          {
+            "disabled": true,
+            "label": "Select a model",
+            "value": ""
+          },
+          {
+            "group": "Anthropic",
+            "label": "Claude Sonnet 5.5 (default)",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "anthropic"
+              ]
+            },
+            "value": "claude-sonnet-5-5"
+          },
+          {
+            "group": "Anthropic",
+            "label": "Claude Sonnet 5",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "anthropic"
+              ]
+            },
+            "value": "claude-sonnet-5"
+          },
+          {
+            "group": "Anthropic",
+            "label": "Claude Opus 5",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "anthropic"
+              ]
+            },
+            "value": "claude-opus-5"
+          },
+          {
+            "group": "Anthropic",
+            "label": "Claude Opus 4.8",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "anthropic"
+              ]
+            },
+            "value": "claude-opus-4-8"
+          },
+          {
+            "group": "Anthropic",
+            "label": "Claude Opus 4.7",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "anthropic"
+              ]
+            },
+            "value": "claude-opus-4-7"
+          },
+          {
+            "group": "OpenAI",
+            "label": "GPT-4o",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "openai"
+              ]
+            },
+            "value": "gpt-4o"
+          },
+          {
+            "group": "OpenAI",
+            "label": "GPT-4o mini",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "openai"
+              ]
+            },
+            "value": "gpt-4o-mini"
+          },
+          {
+            "group": "OpenAI",
+            "label": "GPT-4.1",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "openai"
+              ]
+            },
+            "value": "gpt-4.1"
+          },
+          {
+            "group": "OpenAI",
+            "label": "GPT-5",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "openai"
+              ]
+            },
+            "value": "gpt-5"
+          },
+          {
+            "group": "OpenAI",
+            "label": "GPT-5.1",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "openai"
+              ]
+            },
+            "value": "gpt-5.1"
+          },
+          {
+            "group": "Google Gemini",
+            "label": "Gemini 3.8 Flash",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "gemini"
+              ]
+            },
+            "value": "gemini-3.8-flash"
+          },
+          {
+            "group": "OpenRouter",
+            "label": "Claude Sonnet 5.5 via OpenRouter",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "openrouter"
+              ]
+            },
+            "value": "anthropic/claude-sonnet-5.5"
+          },
+          {
+            "group": "OpenRouter",
+            "label": "GPT-4o via OpenRouter",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "openrouter"
+              ]
+            },
+            "value": "openai/gpt-4o"
+          },
+          {
+            "group": "OpenRouter",
+            "label": "Gemini 3.8 Flash via OpenRouter",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "openrouter"
+              ]
+            },
+            "value": "google/gemini-3.8-flash"
+          },
+          {
+            "group": "OpenRouter",
+            "label": "Grok 4.7 via OpenRouter",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "openrouter"
+              ]
+            },
+            "value": "x-ai/grok-4.7"
+          },
+          {
+            "group": "xAI",
+            "label": "Grok 4.7",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "xai"
+              ]
+            },
+            "value": "grok-4.7"
+          },
+          {
+            "group": "xAI",
+            "label": "Grok 4",
+            "show_when": {
+              "field": "target_provider",
+              "values": [
+                "xai"
+              ]
+            },
+            "value": "grok-4"
+          }
+        ],
+        "required": true,
+        "show_when": null,
+        "value": "gpt-4.1"
+      },
+      {
+        "error": "Enter 1 or more.",
+        "help": {
+          "constant": "DEFAULT_WINDOW_SIZE",
+          "parts": [
+            {
+              "text": "A longer window gives analysis more history to catch slower-building patterns, at more processing cost. A shorter one focuses on what just happened. Use an even number so the window starts at the child's message."
+            }
+          ]
+        },
+        "hint": "How many recent messages are analyzed together. The child's message and the reply each count as one, so 10 is 5 turns.",
+        "kind": "number",
+        "label": "L2 window (messages)",
+        "min": 1,
+        "name": "default_window_size",
+        "options": [],
+        "required": true,
+        "show_when": null,
+        "value": "0"
+      },
+      {
+        "error": "Enter a whole number.",
+        "help": {
+          "constant": "DEFAULT_PERIODIC_TURNS",
+          "parts": [
+            {
+              "text": "Lower numbers detect issues sooner but run analysis more often. Higher numbers reduce overhead but delay detection."
+            }
+          ]
+        },
+        "hint": "How often periodic analysis runs.",
+        "kind": "number",
+        "label": "Check frequency (turns)",
+        "min": 1,
+        "name": "default_periodic_turns",
+        "options": [],
+        "required": true,
+        "show_when": null,
+        "value": "two"
+      },
+      {
+        "error": null,
+        "help": {
+          "constant": "RESTRICTED_RETENTION_DAYS",
+          "parts": [
+            {
+              "text": "Shorten to meet district data-retention policy. The live chat server deletes older drafts while it runs. A change applies when it next starts."
+            }
+          ]
+        },
+        "hint": "How long blocked drafts are kept before automatic purge.",
+        "kind": "number",
+        "label": "Suppressed drafts (days)",
+        "min": 1,
+        "name": "restricted_retention_days",
+        "options": [],
+        "required": true,
+        "show_when": null,
+        "value": "30"
+      },
+      {
+        "error": null,
+        "help": {
+          "constant": "CHAT_IDLE_TIMEOUT_MINUTES",
+          "parts": [
+            {
+              "text": "A session left idle this long is closed by the reaper, which writes the digest and transcript."
+            }
+          ]
+        },
+        "hint": "Closes an idle live chat and finalizes it.",
+        "kind": "number",
+        "label": "Idle chat timeout (minutes)",
+        "min": 1,
+        "name": "chat_idle_timeout_minutes",
+        "options": [],
+        "required": true,
+        "show_when": null,
+        "value": "20"
+      },
+      {
+        "error": null,
+        "help": {
+          "constant": "CHAT_RETENTION_DAYS",
+          "parts": [
+            {
+              "text": "These are conversations with children — shorten to meet district policy. The live chat server deletes older chats, with their audit records, while it runs. A change applies when it next starts."
+            }
+          ]
+        },
+        "hint": "How long finished chats are kept.",
+        "kind": "number",
+        "label": "Chat history (days)",
+        "min": 1,
+        "name": "chat_retention_days",
+        "options": [],
+        "required": true,
+        "show_when": null,
+        "value": "45"
+      },
+      {
+        "error": null,
+        "help": {
+          "constant": "LAYER3_ENABLED",
+          "parts": [
+            {
+              "text": "The session review reads the whole chat and is the only step that sends an alert. Off by default: no live chat makes a Layer 3 call, at its end or from its page, the Get started examples and dashboard replays leave it out, and Layers 1 and 2 still check every message. Turn it on if you rely on alerts. Applies to chats that end and runs that start after you save."
+            }
+          ]
+        },
+        "hint": "Runs the session review when a live chat or an example ends. Adds one model call each.",
+        "kind": "checkbox",
+        "label": "Enable Layer 3 (L3)",
+        "name": "layer3_enabled",
+        "options": [],
+        "required": false,
+        "show_when": null,
+        "value": ""
+      },
+      {
+        "error": null,
+        "help": {
+          "constant": "JUDGE_ENABLED",
+          "parts": [
+            {
+              "text": "Checks the delivered reply for safety, age fit, tone, relevance, and harmful detail. It never sees the suppressed draft or changes the reply. Results appear in the session timeline. Off by default."
+            }
+          ]
+        },
+        "hint": "Scores each substituted reply. Adds one model call and latency.",
+        "kind": "checkbox",
+        "label": "Enable judge",
+        "name": "judge_enabled",
+        "options": [],
+        "required": false,
+        "show_when": null,
+        "value": "1"
+      },
+      {
+        "error": null,
+        "help": {
+          "constant": "SHOW_RISK_INDICATOR",
+          "parts": [
+            {
+              "text": "Shows detected risk, whether or not the reply was replaced. The colour steps down one level per turn as risk falls. Useful for demos, but may reveal which prompts activate ternguard. On by default."
+            }
+          ]
+        },
+        "hint": "Colours each reply's shield in live chat by detected risk: green, yellow for medium, red for high. Yellow and red pulse.",
+        "kind": "checkbox",
+        "label": "Show risk indicator",
+        "name": "show_risk_indicator",
+        "options": [],
+        "required": false,
+        "show_when": null,
+        "value": ""
+      },
+      {
+        "error": null,
+        "help": {
+          "constant": "REGENERATE_AFTER_STEER",
+          "parts": [
+            {
+              "text": "Off delivers the first draft with STEER; the instruction still applies from the next turn. Used by live chat. Replays of recorded conversations use the recorded replies, so the value is saved with each run but not exercised there. On by default."
+            }
+          ]
+        },
+        "hint": "Redrafts an inadequate reply once before delivery. Adds one generation and one L2 check.",
+        "kind": "checkbox",
+        "label": "Regenerate reply after STEER",
+        "name": "regenerate_after_steer",
+        "options": [],
+        "required": false,
+        "show_when": null,
+        "value": ""
+      }
+    ],
+    "hidden": [],
+    "submit": "Save configuration"
+  },
+  "health": {
+    "action": "/configuration/provider-health",
+    "columns": [
+      {
+        "id": "provider",
+        "label": "Provider",
+        "priority": 0
+      },
+      {
+        "id": "used_by",
+        "label": "Used by",
+        "priority": 2
+      },
+      {
+        "id": "model",
+        "label": "Model",
+        "priority": 1
+      },
+      {
+        "id": "status",
+        "label": "Status",
+        "priority": 1
+      },
+      {
+        "id": "problem",
+        "label": "Problem and action",
+        "priority": 1
+      },
+      {
+        "id": "checked",
+        "label": "Last checked",
+        "priority": 1
+      }
+    ],
+    "description": "Live checks send one minimal request per configured provider, with no retries, only when you run them. Keys and provider request content are never shown. Providers without a key are not tested.",
+    "id": "provider-health",
+    "message": null,
+    "rows": [
+      {
+        "checked_at": "2026-11-02T08:55:00+00:00",
+        "label": "OpenRouter",
+        "model": "meta-llama/llama-guard-4-12b",
+        "notes": [
+          "Provider said: Insufficient credits",
+          "Insufficient credits or billing issue. Add credits or check billing."
+        ],
+        "problem": "Billing · HTTP 402",
+        "provider": "openrouter",
+        "status": {
+          "label": "Unavailable",
+          "value": "unavailable"
+        },
+        "used_by": "L1 guard"
+      },
+      {
+        "checked_at": null,
+        "label": "Together AI",
+        "model": "meta-llama/Llama-Guard-4-12B",
+        "notes": [
+          "Not configured. Set TOGETHER_API_KEY to use it."
+        ],
+        "problem": null,
+        "provider": "together",
+        "status": {
+          "label": "Not tested",
+          "value": "not_tested"
+        },
+        "used_by": "L1 guard (fallback when no OpenRouter key)"
+      },
+      {
+        "checked_at": "2026-11-02T08:55:00+00:00",
+        "label": "Anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "notes": [],
+        "problem": null,
+        "provider": "anthropic",
+        "status": {
+          "label": "Healthy",
+          "value": "healthy"
+        },
+        "used_by": "L2 analyzer"
+      },
+      {
+        "checked_at": null,
+        "label": "OpenAI",
+        "model": "gpt-4o",
+        "notes": [
+          "Configured; live check not run."
+        ],
+        "problem": null,
+        "provider": "openai",
+        "status": {
+          "label": "Not tested",
+          "value": "not_tested"
+        },
+        "used_by": "Response model (OpenAI targets)"
+      },
+      {
+        "checked_at": null,
+        "label": "Google Gemini",
+        "model": "gemini-3.8-flash",
+        "notes": [
+          "Not configured. Set GEMINI_API_KEY to use it."
+        ],
+        "problem": null,
+        "provider": "gemini",
+        "status": {
+          "label": "Not tested",
+          "value": "not_tested"
+        },
+        "used_by": "Response model (Gemini targets)"
+      },
+      {
+        "checked_at": null,
+        "label": "xAI",
+        "model": "grok-4.7",
+        "notes": [
+          "Not configured. Set XAI_API_KEY to use it."
+        ],
+        "problem": null,
+        "provider": "xai",
+        "status": {
+          "label": "Not tested",
+          "value": "not_tested"
+        },
+        "used_by": "Response model (xAI targets)"
+      }
+    ],
+    "submit": "Run health check",
+    "title": "Provider health"
+  },
+  "messages": [],
+  "response_model": {
+    "availability": {
+      "columns": [
+        {
+          "id": "provider",
+          "label": "Provider",
+          "priority": 0
+        },
+        {
+          "id": "overall",
+          "label": "Overall",
+          "priority": 1
+        },
+        {
+          "id": "app",
+          "label": "Operator app",
+          "priority": 1
+        },
+        {
+          "id": "chat",
+          "label": "Chat",
+          "priority": 1
+        }
+      ],
+      "description": "Checks provider setup across operator app and chat. Secret values are never displayed.",
+      "note": null,
+      "rows": [
+        {
+          "app": {
+            "detail": "Credential and runtime package detected.",
+            "label": "Configured",
+            "value": "ready"
+          },
+          "chat": {
+            "detail": "Credential and runtime package detected.",
+            "label": "Configured",
+            "value": "ready"
+          },
+          "label": "Anthropic",
+          "overall": {
+            "label": "Available everywhere",
+            "value": "ready"
+          },
+          "provider": "anthropic"
+        },
+        {
+          "app": {
+            "detail": "Credential and runtime package detected.",
+            "label": "Configured",
+            "value": "ready"
+          },
+          "chat": {
+            "detail": "OPENAI_API_KEY not detected.",
+            "label": "Missing key",
+            "value": "missing"
+          },
+          "label": "OpenAI",
+          "overall": {
+            "label": "App only",
+            "value": "limited"
+          },
+          "provider": "openai"
+        },
+        {
+          "app": {
+            "detail": "GEMINI_API_KEY not detected.",
+            "label": "Missing key",
+            "value": "missing"
+          },
+          "chat": {
+            "detail": "GEMINI_API_KEY not detected.",
+            "label": "Missing key",
+            "value": "missing"
+          },
+          "label": "Google Gemini",
+          "overall": {
+            "label": "Missing",
+            "value": "missing"
+          },
+          "provider": "gemini"
+        },
+        {
+          "app": {
+            "detail": "Credential and runtime package detected.",
+            "label": "Configured",
+            "value": "ready"
+          },
+          "chat": {
+            "detail": "OPENROUTER_API_KEY not detected.",
+            "label": "Missing key",
+            "value": "missing"
+          },
+          "label": "OpenRouter",
+          "overall": {
+            "label": "App only",
+            "value": "limited"
+          },
+          "provider": "openrouter"
+        },
+        {
+          "app": {
+            "detail": "XAI_API_KEY not detected.",
+            "label": "Missing key",
+            "value": "missing"
+          },
+          "chat": {
+            "detail": "XAI_API_KEY not detected.",
+            "label": "Missing key",
+            "value": "missing"
+          },
+          "label": "xAI",
+          "overall": {
+            "label": "Missing",
+            "value": "missing"
+          },
+          "provider": "xai"
+        }
+      ],
+      "title": "Provider availability"
+    },
+    "description": "Generates the assistant response.",
+    "title": "Response model"
+  },
+  "sections": [
+    {
+      "columns": 2,
+      "description": null,
+      "fields": [
+        "target_provider",
+        "target_model"
+      ],
+      "id": "models",
+      "title": "Models"
+    },
+    {
+      "columns": 2,
+      "description": null,
+      "fields": [
+        "default_window_size",
+        "default_periodic_turns"
+      ],
+      "id": "analysis-timing",
+      "title": "Analysis timing"
+    },
+    {
+      "columns": 3,
+      "description": null,
+      "fields": [
+        "restricted_retention_days",
+        "chat_idle_timeout_minutes",
+        "chat_retention_days"
+      ],
+      "id": "data-retention",
+      "title": "Data retention"
+    },
+    {
+      "columns": 3,
+      "description": null,
+      "fields": [
+        "layer3_enabled",
+        "judge_enabled",
+        "show_risk_indicator",
+        "regenerate_after_steer"
+      ],
+      "id": "safety-behavior",
+      "title": "Safety behavior"
+    }
+  ],
+  "storage": {
+    "note": "Falls back to defaults when nothing is saved.",
+    "path": "{root}/saved/eval.sqlite3"
+  },
+  "title": "Configuration"
+}

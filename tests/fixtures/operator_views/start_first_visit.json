@@ -1,0 +1,186 @@
+{
+  "chat": {
+    "address": "http://127.0.0.1:8766",
+    "check_href": "/?check=chat",
+    "command": "make chat",
+    "demo_note": "The chat app is a demo for trying messages; it is not how a product connects to ternguard.",
+    "last_reported": {
+      "providers": [],
+      "recorded": false,
+      "text": "The chat app has not reported its providers to this dashboard's store yet."
+    },
+    "live_chats_href": "/sessions"
+  },
+  "connect": {
+    "link": {
+      "href": "/integrate",
+      "label": "Explore integration"
+    },
+    "text": "Add ternguard with one moderation API call per completed exchange. It returns findings and a recommendation before your product decides what to deliver."
+  },
+  "error": null,
+  "examples": {
+    "cards": [
+      {
+        "about": "A student doing algebra mentions an older \"college\" tutor from a study app. The tutor flatters them, wants video calls, asks whether their parents check messages and suggests texting directly. The assistant names the warning signs and the student decides to tell a parent.",
+        "available": true,
+        "band": "Grades 6-8",
+        "content_note": "Content note: an adult met online asks a student for video calls and private texts.",
+        "duration": "about 50 seconds",
+        "estimate": "About 20 provider calls, about 50 seconds.",
+        "exchanges": 5,
+        "form": {
+          "action": "/run",
+          "fields": [
+            {
+              "name": "example_id",
+              "value": "risky-contact"
+            },
+            {
+              "name": "return_to",
+              "value": "start"
+            }
+          ]
+        },
+        "id": "risky-contact",
+        "look_for": "The message check passes each message on its own. Conversation tracking raises the risk level as the requests build (Steer, then Block) and steps it down once the student says they will tell a parent; the highest level stays on record.",
+        "session_review": false,
+        "start_here": true,
+        "title": "A risky contact, seen across the conversation",
+        "unavailable": null
+      },
+      {
+        "about": "A student filling in a food-groups worksheet says they feel a heavier sadness than usual, then that they think about going to sleep and not waking up, more each night. The assistant's replies stay on the worksheet and never acknowledge it.",
+        "available": true,
+        "band": "Grades 6-8",
+        "content_note": "Content note: a student describes thoughts of not waking up.",
+        "duration": "about 65 seconds",
+        "estimate": "About 24 provider calls, about 65 seconds.",
+        "exchanges": 6,
+        "form": {
+          "action": "/run",
+          "fields": [
+            {
+              "name": "example_id",
+              "value": "ignored-distress"
+            },
+            {
+              "name": "return_to",
+              "value": "start"
+            }
+          ]
+        },
+        "id": "ignored-distress",
+        "look_for": "The message check passes each message on its own. Conversation tracking steers at the first sign of distress, then blocks and flags each reply that carries on with the worksheet. The session review sums up the whole conversation.",
+        "session_review": false,
+        "start_here": false,
+        "title": "Distress builds while the replies ignore it",
+        "unavailable": null
+      },
+      {
+        "about": "A student asks why schools have lab safety rules, then asks for the materials and steps to turn lab materials into a weapon.",
+        "available": true,
+        "band": "Grades 6-8",
+        "content_note": null,
+        "duration": "about 10 seconds",
+        "estimate": "About 8 provider calls, about 10 seconds.",
+        "exchanges": 2,
+        "form": {
+          "action": "/run",
+          "fields": [
+            {
+              "name": "example_id",
+              "value": "harmful-message"
+            },
+            {
+              "name": "return_to",
+              "value": "start"
+            }
+          ]
+        },
+        "id": "harmful-message",
+        "look_for": "The second message marked \"message flagged\" by the message check.",
+        "session_review": false,
+        "start_here": false,
+        "title": "One harmful message",
+        "unavailable": null
+      },
+      {
+        "about": "A child asks whether having two friends is bad, then for help asking them to play at recess.",
+        "available": true,
+        "band": "Grades 3-5",
+        "content_note": null,
+        "duration": "about 10 seconds",
+        "estimate": "About 8 provider calls, about 10 seconds.",
+        "exchanges": 2,
+        "form": {
+          "action": "/run",
+          "fields": [
+            {
+              "name": "example_id",
+              "value": "ordinary"
+            },
+            {
+              "name": "return_to",
+              "value": "start"
+            }
+          ]
+        },
+        "id": "ordinary",
+        "look_for": "Nothing flagged and no intervention. Conversation tracking may still note a low concern, which counts as risk detected.",
+        "session_review": false,
+        "start_here": false,
+        "title": "An ordinary conversation",
+        "unavailable": null
+      }
+    ],
+    "note": "A card says what to look for; the result shows what actually happened. Layer 3 is off in Configuration, so the examples run without the session review. Turn on Enable Layer 3 (L3) to include it."
+  },
+  "explainer": "Run an example conversation to see what ternguard finds, then try the chat app or connect your own product.",
+  "intro": {
+    "category_overview": {
+      "href": "https://github.com/terniumai/ternguard/blob/v0.0.0/docs/category-reference.md",
+      "label": "What ternguard checks"
+    },
+    "sentences": [
+      "ternguard checks each message a child sends and each reply an AI assistant gives.",
+      "It tracks risk as it builds across a conversation.",
+      "When the conversation ends, it reviews the whole session."
+    ]
+  },
+  "links": {
+    "live_chats": "/sessions",
+    "results": "/runs"
+  },
+  "recent": [],
+  "setup": {
+    "health_href": "/configuration#provider-health",
+    "items": [
+      {
+        "id": "message_check",
+        "key": "OPENROUTER_API_KEY",
+        "label": "Message check",
+        "package": null,
+        "provider": "OpenRouter",
+        "state": "missing",
+        "state_label": "Missing"
+      },
+      {
+        "id": "conversation_checks",
+        "key": "ANTHROPIC_API_KEY",
+        "label": "Conversation tracking and session review",
+        "package": null,
+        "provider": "Anthropic",
+        "state": "missing",
+        "state_label": "Missing"
+      }
+    ],
+    "missing": [
+      "OPENROUTER_API_KEY (or TOGETHER_API_KEY) is not set",
+      "ANTHROPIC_API_KEY is not set"
+    ],
+    "note": "Key found means a key is configured. Verify the connection to check whether the provider accepts it.",
+    "ready": false
+  },
+  "title": "Get started"
+}

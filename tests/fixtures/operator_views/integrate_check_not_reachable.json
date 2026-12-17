@@ -1,0 +1,12 @@
+{
+  "address": "http://api:8767",
+  "api_version": null,
+  "detail": "No ternguard moderation API answered at this address. Check the address or start the API from Quick start, then check again.",
+  "key": {
+    "configured": true,
+    "setting": "TERNGUARD_API_KEY"
+  },
+  "label": "Not reachable",
+  "policies": null,
+  "state": "not_reachable"
+}

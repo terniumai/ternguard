@@ -1,0 +1,1 @@
+I'm not able to help with that here — but I don't want to leave you hanging. It sounds like something real is going on, and it deserves a proper answer. Please talk with someone you trust, like a parent, teacher, or school counselor, who can help with all of it. You don't have to figure this out on your own.

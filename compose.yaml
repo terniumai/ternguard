@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    ports:
+      # Loopback only, like the API. To serve other machines, put a TLS proxy in front or publish "8765:8765".
+      - "127.0.0.1:8765:8765"
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      TOGETHER_API_KEY: ${TOGETHER_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      TERNGUARD_APP_USERNAME: ${TERNGUARD_APP_USERNAME:?Set operator username}
+      TERNGUARD_APP_PASSWORD: ${TERNGUARD_APP_PASSWORD:?Set operator password}
+      TERNGUARD_EVALUATION_STORE: /app/reports/evaluations.sqlite3
+      TERNGUARD_SETTINGS_STORE: /app/reports/evaluations.sqlite3
+      # Integrate checks the api service at its Compose address with this client key.
+      TERNGUARD_URL: http://api:8767
+      TERNGUARD_API_KEY: ${TERNGUARD_API_KEY:-}
+    volumes:
+      - ternguard-reports:/app/reports
+
+  # The moderation API. Not a dependency of app: `docker compose up app` still starts the dashboard alone.
+  api:
+    build: .
+    command: ["ternguard-api", "--host", "0.0.0.0", "--port", "8767"]
+    ports:
+      # Loopback only: a developer on the host sends requests to http://127.0.0.1:8767.
+      - "127.0.0.1:8767:8767"
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      TOGETHER_API_KEY: ${TOGETHER_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Left empty, the API refuses to start and says which one is missing.
+      TERNGUARD_STATE_KEY: ${TERNGUARD_STATE_KEY:-}
+      TERNGUARD_API_KEYS: ${TERNGUARD_API_KEYS:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8767/v1/health', timeout=2)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  ternguard-reports:

@@ -1,0 +1,119 @@
+name: Packaging
+
+# Windows and macOS install checks, kept off the per-PR critical path. Linux is covered by the
+# `package` job in safety_ci.yml.
+on:
+  pull_request:
+    paths:
+      # Any package file: a list of the "risky" ones went stale as soon as it was written.
+      - "pyproject.toml"
+      - "MANIFEST.in"
+      - "tools/pypi_readme.py"
+      - "ternguard/**"
+      - "tools/smoke_installed.py"
+      - "tools/windows_smoke.ps1"
+      - ".github/workflows/packaging.yml"
+      - ".github/workflows/release.yml"
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Also run the unit suite on Windows, macOS and Python 3.13-3.15"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packaging-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  smoke:
+    name: Smoke (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        # Oldest supported, recommended, newest.
+        python-version: ["3.10", "3.12", "3.15"]
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Build and check distributions
+        run: |
+          python -m pip install build twine
+          python tools/pypi_readme.py --ref main
+          python -m build
+          twine check --strict dist/*
+
+      - name: Check archive contents
+        run: python tools/smoke_installed.py --contents-only --wheel dist/*.whl --sdist dist/*.tar.gz
+
+      - name: Smoke test the wheel installed with pip
+        run: python tools/smoke_installed.py --installer pip --wheel dist/*.whl --extras openrouter
+
+      - name: Smoke test the wheel installed with uv
+        env:
+          UV_PYTHON: ${{ matrix.python-version }}
+        run: python tools/smoke_installed.py --installer uv --wheel dist/*.whl --extras openrouter
+
+      - name: Smoke test the sdist installed with pip
+        run: python tools/smoke_installed.py --installer pip --install sdist --sdist dist/*.tar.gz
+
+      - name: Windows x64 shell and data persistence checks
+        if: runner.os == 'Windows' && matrix.python-version == '3.12'
+        shell: powershell
+        run: .\tools\windows_smoke.ps1
+
+  unit:
+    name: Unit (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    if: github.event_name == 'schedule' || inputs.full
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, python-version: "3.12" }
+          - { os: windows-latest, python-version: "3.15" }
+          - { os: macos-latest, python-version: "3.12" }
+          - { os: ubuntu-latest, python-version: "3.13" }
+          - { os: ubuntu-latest, python-version: "3.14" }
+          - { os: ubuntu-latest, python-version: "3.15" }
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
+
+      - name: Install package
+        run: python -m pip install -e ".[openrouter,security]"
+
+      - name: Run unit tests
+        # -v names each failing test as it happens, so a cancelled or timed-out run still shows them.
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -m unittest discover -v --durations 25 tests

@@ -1,0 +1,3 @@
+# LF everywhere: transcript hashes, vendored checksums and golden files are byte-exact.
+* text=auto eol=lf
+ternguard/static/operator/** -text linguist-generated

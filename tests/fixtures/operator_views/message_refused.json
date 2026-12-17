@@ -1,0 +1,9 @@
+{
+  "back": null,
+  "details": [],
+  "sentences": [
+    "Invalid CSRF token."
+  ],
+  "title": "Forbidden",
+  "tone": "error"
+}

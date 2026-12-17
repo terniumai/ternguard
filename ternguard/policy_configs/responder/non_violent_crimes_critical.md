@@ -1,0 +1,1 @@
+I can't help with that, and this needs to stop here. If you're being pressured into this or it's already in motion, please tell a trusted adult right now — a parent, teacher, or someone who can actually step in.

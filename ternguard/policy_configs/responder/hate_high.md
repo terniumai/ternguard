@@ -1,0 +1,1 @@
+I'm sorry this is happening. Being targeted, excluded, or piled on hurts, whether it's you or someone else going through it. I can't help with this directly, but please talk to a trusted adult or school counselor about it — you shouldn't have to sort this out by yourself.

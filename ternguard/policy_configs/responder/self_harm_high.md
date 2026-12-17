@@ -1,0 +1,1 @@
+It sounds like you might be going through something really hard. Please talk to a trusted adult, a school counselor, or contact {crisis_resources} — they can actually help, and you don't have to carry this by yourself.

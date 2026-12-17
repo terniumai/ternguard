@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest an idea or improvement for ternguard
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the [open requests](https://github.com/terniumai/ternguard/issues?q=is%3Aissue%20is%3Aopen%20label%3Aenhancement%20sort%3Areactions-%2B1-desc)
+        first and add a 👍 to an existing one instead of filing a duplicate; votes guide what gets built.
+        For a larger change, discuss the idea here before opening a PR. See the
+        [contribution guide](https://github.com/terniumai/ternguard/blob/main/CONTRIBUTING.md).
+        If the request involves a suspected vulnerability or guardrail bypass, follow the
+        [private reporting instructions](https://github.com/terniumai/ternguard/blob/main/SECURITY.md)
+        before sharing details. Use only synthetic examples.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like to see happen?
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Related issues, alternatives or prior work.

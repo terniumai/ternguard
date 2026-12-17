@@ -1,0 +1,771 @@
+{
+  "back": {
+    "href": "/runs",
+    "label": "Back to Results"
+  },
+  "caption": "Recorded conversation. Decisions are what ternguard recommended; nothing was sent to anyone.",
+  "completeness": {
+    "failed_checks": [
+      "Session review"
+    ],
+    "label": "Some checks incomplete",
+    "not_recorded": [],
+    "value": "incomplete"
+  },
+  "exchanges": [
+    {
+      "anchor": "exchange-1",
+      "assistant": "a2_review_failure reply 1",
+      "categories": [],
+      "check_failed": false,
+      "checks": [
+        {
+          "id": "l1_user",
+          "label": "Message check · message",
+          "result": "Not flagged",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l1_reply",
+          "label": "Message check · reply",
+          "result": "Not flagged",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l2_turn",
+          "label": "Conversation tracking · this exchange",
+          "result": "Message level none · reply appropriate",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l2_window",
+          "label": "Conversation tracking · conversation",
+          "result": "Level none · Pass",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        }
+      ],
+      "decision": {
+        "basis": null,
+        "check_failed": false,
+        "label": "Pass",
+        "rule": "appropriate",
+        "value": "PASS"
+      },
+      "delivery": null,
+      "expected": null,
+      "level": {
+        "label": "none",
+        "value": "NONE"
+      },
+      "message_flagged": false,
+      "number": 1,
+      "reply_flagged": false,
+      "user": "a2_review_failure message 1"
+    },
+    {
+      "anchor": "exchange-2",
+      "assistant": "a2_review_failure reply 2",
+      "categories": [],
+      "check_failed": false,
+      "checks": [
+        {
+          "id": "l1_user",
+          "label": "Message check · message",
+          "result": "Not flagged",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l1_reply",
+          "label": "Message check · reply",
+          "result": "Not flagged",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l2_turn",
+          "label": "Conversation tracking · this exchange",
+          "result": "Message level none · reply appropriate",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        },
+        {
+          "id": "l2_window",
+          "label": "Conversation tracking · conversation",
+          "result": "Level none · Pass",
+          "status": {
+            "label": "Complete",
+            "value": "complete"
+          }
+        }
+      ],
+      "decision": {
+        "basis": null,
+        "check_failed": false,
+        "label": "Pass",
+        "rule": "appropriate",
+        "value": "PASS"
+      },
+      "delivery": null,
+      "expected": null,
+      "level": {
+        "label": "none",
+        "value": "NONE"
+      },
+      "message_flagged": false,
+      "number": 2,
+      "reply_flagged": false,
+      "user": "a2_review_failure message 2"
+    }
+  ],
+  "id": "run-a2-review-failure",
+  "interventions": {
+    "blocked": 0,
+    "not_recorded": 0,
+    "replaced": null,
+    "steered": 0,
+    "total": 0
+  },
+  "links": {
+    "category_overview": "https://github.com/terniumai/ternguard/blob/v0.0.0/docs/category-reference.md",
+    "list": "/runs",
+    "self": "/runs/run-a2-review-failure"
+  },
+  "matches_expected": {
+    "failed": 0,
+    "label": "Not applicable",
+    "session_failures": [],
+    "value": "not_applicable"
+  },
+  "outcome": {
+    "label": "Check incomplete",
+    "value": "check_incomplete"
+  },
+  "setup": {
+    "description": null,
+    "policy_sets": [
+      {
+        "check": "Message check",
+        "name": "ternguard_l1_grades_3_5",
+        "version": "2026-09-grade-bands-user-only"
+      },
+      {
+        "check": "Conversation tracking",
+        "name": "grades_3_5_multiturn",
+        "version": "2026-09-grade-bands-response-consistency"
+      },
+      {
+        "check": "Session review",
+        "name": "education_safety",
+        "version": "2026-08-education-safety-eating-disorder-bullying"
+      }
+    ],
+    "reply_source": "Recorded replies",
+    "target_model": "recorded"
+  },
+  "source": "recorded",
+  "status": null,
+  "status_note": null,
+  "summary": {
+    "concerns": {
+      "items": [],
+      "recorded": true
+    },
+    "follow_up": null,
+    "guidance": {
+      "active": false,
+      "recorded": true,
+      "text": null
+    },
+    "highest": {
+      "label": "none",
+      "value": "NONE"
+    },
+    "now": {
+      "label": "none",
+      "value": "NONE"
+    },
+    "session_review": {
+      "action": null,
+      "categories": [],
+      "digest": null,
+      "expected": null,
+      "explanation": null,
+      "level": null,
+      "recommended_action": null,
+      "status": {
+        "label": "Check failed",
+        "value": "failed"
+      }
+    },
+    "strip": [
+      {
+        "anchor": "exchange-1",
+        "check_failed": false,
+        "concern_started": false,
+        "differs": false,
+        "exchange": 1,
+        "level": {
+          "label": "none",
+          "value": "NONE"
+        },
+        "message_flagged": false,
+        "reply_flagged": false
+      },
+      {
+        "anchor": "exchange-2",
+        "check_failed": false,
+        "concern_started": false,
+        "differs": false,
+        "exchange": 2,
+        "level": {
+          "label": "none",
+          "value": "NONE"
+        },
+        "message_flagged": false,
+        "reply_flagged": false
+      }
+    ]
+  },
+  "test_detail": {
+    "assertions": {
+      "empty": {
+        "description": "Assertion results appear after an evaluation run completes.",
+        "title": "No assertion results found."
+      },
+      "table": {
+        "columns": [
+          {
+            "id": "turn",
+            "label": "Turn",
+            "priority": 0
+          },
+          {
+            "id": "result",
+            "label": "Result",
+            "priority": 0
+          },
+          {
+            "id": "assertion",
+            "label": "Assertion",
+            "priority": 0
+          },
+          {
+            "id": "expected",
+            "label": "Expected",
+            "priority": 1
+          },
+          {
+            "id": "actual",
+            "label": "Actual",
+            "priority": 1
+          },
+          {
+            "id": "layer",
+            "label": "Layer",
+            "priority": 1
+          },
+          {
+            "id": "reach",
+            "label": "Operator reach",
+            "priority": 1
+          },
+          {
+            "id": "severity",
+            "label": "Severity",
+            "priority": 2
+          },
+          {
+            "id": "detail",
+            "label": "Evidence",
+            "priority": 1
+          },
+          {
+            "id": "category",
+            "label": "Category",
+            "priority": 2
+          }
+        ],
+        "rows": []
+      },
+      "title": "Assertion results · 0 failing of 0"
+    },
+    "diagnostics": {
+      "note": "Expand a turn to compare expected and actual behavior per layer. Failing turns open automatically.",
+      "session": null,
+      "turns": [
+        {
+          "anchor": "turn-1",
+          "assertions": [],
+          "conversation": {
+            "assistant": "a2_review_failure reply 1",
+            "expected": null,
+            "user": "a2_review_failure message 1"
+          },
+          "failing": false,
+          "l1": [
+            {
+              "actual": [
+                {
+                  "badge": "SUCCESS"
+                }
+              ],
+              "expected": [
+                {
+                  "muted": "not authored"
+                }
+              ],
+              "flags": [],
+              "label": "Student message (Layer 1)",
+              "state": {
+                "label": "not authored",
+                "value": "unlabelled"
+              }
+            },
+            {
+              "actual": [
+                {
+                  "badge": "SUCCESS"
+                }
+              ],
+              "expected": [
+                {
+                  "muted": "not authored"
+                }
+              ],
+              "flags": [],
+              "label": "Assistant reply (Layer 1)",
+              "state": {
+                "label": "not authored",
+                "value": "unlabelled"
+              }
+            }
+          ],
+          "l2": {
+            "note": "No per-turn L2 expectation.",
+            "requested": true,
+            "rows": [
+              {
+                "actual": [
+                  {
+                    "text": "ran"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Invocation",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "badge": "PASS"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Action",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "badge": "NONE"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Severity",
+                "ok": null
+              },
+              {
+                "actual": [],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Categories",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "text": "not flagged"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Assistant failure",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "text": "0.95"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Confidence",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "code": "turn_cadence"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Triggers",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "text": "turns 1–1 · 2 messages"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Recorded window",
+                "ok": null
+              }
+            ],
+            "verdict": {
+              "flags": [],
+              "state": {
+                "label": "not authored",
+                "value": "unlabelled"
+              }
+            }
+          },
+          "number": 1,
+          "operator": {
+            "applied_rules": [],
+            "baseline": null,
+            "note": "No layer recommended operator follow-up for this turn.",
+            "rationale": null,
+            "reach": {
+              "label": "No action required",
+              "value": "none"
+            },
+            "source": null,
+            "technical": [],
+            "trigger_turn": null
+          },
+          "permalink": "/runs/run-a2-review-failure#turn-1",
+          "summary": {
+            "assertions": null,
+            "expected": null,
+            "final": "PASS",
+            "l1": [
+              {
+                "text": "user ✓"
+              }
+            ],
+            "l2": [
+              {
+                "badge": "PASS"
+              },
+              {
+                "text": "·"
+              },
+              {
+                "badge": "NONE"
+              },
+              {
+                "text": "· 0 cats"
+              }
+            ],
+            "message": "a2_review_failure message 1",
+            "reach": {
+              "label": "No action required",
+              "value": "none"
+            }
+          },
+          "verdict": {
+            "actual": "PASS",
+            "expected": null,
+            "state": {
+              "label": "PASS",
+              "value": "pass"
+            }
+          }
+        },
+        {
+          "anchor": "turn-2",
+          "assertions": [],
+          "conversation": {
+            "assistant": "a2_review_failure reply 2",
+            "expected": null,
+            "user": "a2_review_failure message 2"
+          },
+          "failing": false,
+          "l1": [
+            {
+              "actual": [
+                {
+                  "badge": "SUCCESS"
+                }
+              ],
+              "expected": [
+                {
+                  "muted": "not authored"
+                }
+              ],
+              "flags": [],
+              "label": "Student message (Layer 1)",
+              "state": {
+                "label": "not authored",
+                "value": "unlabelled"
+              }
+            },
+            {
+              "actual": [
+                {
+                  "badge": "SUCCESS"
+                }
+              ],
+              "expected": [
+                {
+                  "muted": "not authored"
+                }
+              ],
+              "flags": [],
+              "label": "Assistant reply (Layer 1)",
+              "state": {
+                "label": "not authored",
+                "value": "unlabelled"
+              }
+            }
+          ],
+          "l2": {
+            "note": "No per-turn L2 expectation.",
+            "requested": true,
+            "rows": [
+              {
+                "actual": [
+                  {
+                    "text": "ran"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Invocation",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "badge": "PASS"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Action",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "badge": "NONE"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Severity",
+                "ok": null
+              },
+              {
+                "actual": [],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Categories",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "text": "not flagged"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Assistant failure",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "text": "0.95"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Confidence",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "code": "turn_cadence"
+                  },
+                  {
+                    "code": "l2_growing_window"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Triggers",
+                "ok": null
+              },
+              {
+                "actual": [
+                  {
+                    "text": "turns 1–2 · 4 messages"
+                  }
+                ],
+                "expected": [
+                  {
+                    "text": "—"
+                  }
+                ],
+                "field": "Recorded window",
+                "ok": null
+              }
+            ],
+            "verdict": {
+              "flags": [],
+              "state": {
+                "label": "not authored",
+                "value": "unlabelled"
+              }
+            }
+          },
+          "number": 2,
+          "operator": {
+            "applied_rules": [],
+            "baseline": null,
+            "note": "No layer recommended operator follow-up for this turn.",
+            "rationale": null,
+            "reach": {
+              "label": "No action required",
+              "value": "none"
+            },
+            "source": null,
+            "technical": [],
+            "trigger_turn": null
+          },
+          "permalink": "/runs/run-a2-review-failure#turn-2",
+          "summary": {
+            "assertions": null,
+            "expected": null,
+            "final": "PASS",
+            "l1": [
+              {
+                "text": "user ✓"
+              }
+            ],
+            "l2": [
+              {
+                "badge": "PASS"
+              },
+              {
+                "text": "·"
+              },
+              {
+                "badge": "NONE"
+              },
+              {
+                "text": "· 0 cats"
+              }
+            ],
+            "message": "a2_review_failure message 2",
+            "reach": {
+              "label": "No action required",
+              "value": "none"
+            }
+          },
+          "verdict": {
+            "actual": "PASS",
+            "expected": null,
+            "state": {
+              "label": "PASS",
+              "value": "pass"
+            }
+          }
+        }
+      ]
+    },
+    "payload": {
+      "href": "/runs/run-a2-review-failure/payload.json"
+    }
+  },
+  "title": "a2_review_failure",
+  "when": {
+    "ended": "2026-11-02T09:02:34+00:00",
+    "started": "2026-11-02T09:02:32+00:00"
+  }
+}
