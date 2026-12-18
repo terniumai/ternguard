@@ -180,8 +180,8 @@ ternguard info
 `ternguard --version` prints the installed version. `ternguard info` prints the
 Python it runs on, your [data folder](#where-your-data-is), the database and
 keys file paths, and the state of each key (never its value): `missing`,
-`saved`, or `set in the environment`. Both keys read `missing` until the next
-step.
+`saved`, `set in the environment`, or `set in the environment only, not saved`.
+Both keys read `missing` until the next step.
 
 On Windows PowerShell, this shows which program the terminal found:
 
@@ -203,8 +203,8 @@ ternguard setup
 It asks once for each key, with the input hidden, and keeps them in a keys file
 in your data folder (on Windows, `%LOCALAPPDATA%\TernGuard\.env`). On Windows,
 keep that folder private. Anyone with read access can use the keys. Press Enter
-to keep a value already set. An environment variable of the same name always
-wins over the file.
+to keep a value already set. An environment variable of the same name wins
+over the file, unless it is blank.
 
 You save the keys once. The dashboard, the chat app and every new terminal read
 the same file. Setup ends with the state of each key, and `ternguard info`
@@ -212,7 +212,9 @@ shows it again: both should read `saved`.
 
 A key that is only set in one terminal's environment is not saved, and other
 terminals will not see it. Setup says so; type the key at its prompt to save
-it. Windows and WSL are separate systems: each has its own installation and
+it. The same goes for an exported value that differs from the saved key: that
+terminal uses the exported value, the others use the saved one, and setup says
+so. Windows and WSL are separate systems: each has its own installation and
 its own keys file, so run `ternguard setup` in each one you use.
 
 ## 2. Start the dashboard
@@ -222,7 +224,8 @@ ternguard start
 ```
 
 Your browser opens when the dashboard is listening. If it does not, open
-<http://127.0.0.1:8765>. Press Ctrl+C in the terminal to stop it. Pass
+<http://127.0.0.1:8765>. Under WSL it does not open by itself: open that
+address in your Windows browser. Press Ctrl+C in the terminal to stop it. Pass
 `--no-browser` to keep the browser from opening.
 
 On **Get started**, the **Setup** card shows **Credentials found** when setup is
@@ -259,6 +262,8 @@ What you are looking at:
   exchange also shows what its authors expected and whether the result
   matches. Your own conversations will not have this line.
 - **Session review.** A short written assessment of the whole conversation.
+  It appears only when **Enable Layer 3 (L3)** is on under **Configuration**.
+  It is off by default.
 
 A decision is a recommendation. This was a recorded conversation, so the
 decisions are what ternguard recommended; nothing was sent to anyone. In your

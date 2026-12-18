@@ -201,12 +201,12 @@ class ManagedServiceTests(StoreFixture):
     def test_S26_L2_deadline_returns_partial_without_advancing(self):
         class SlowL2(FakeL2Backend):
             async def complete(self, **kwargs):
-                await asyncio.sleep(5)
+                await asyncio.sleep(60)
                 return await super().complete(**kwargs)
 
         slow = SlowL2()
         base = ModerationService(state_key=KEY, l1_backend=self.l1, l2_backend=slow, clock=lambda: NOW)
-        service = ManagedModerationService(base, self.store, stage_timeout_s=0.5)  # L1 needs headroom on slow runners
+        service = ManagedModerationService(base, self.store, stage_timeout_s=3)  # the L1 thread hop has taken over 0.5 s on a busy runner
         result = asyncio.run(service.moderate(self.principal, self.cid, self.request(), "slow-submit"))
         self.assertEqual((result["status"], result["state_advanced"], result["completed_turn"]),
                          ("degraded", False, 0))

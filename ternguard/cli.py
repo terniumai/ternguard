@@ -158,8 +158,14 @@ def setup(prompt: Callable[[str], str] = getpass.getpass) -> int:
         print(f"Note: {', '.join(unsaved)} is set only in this terminal's environment and is not saved. Other "
               "terminals will not see it: run setup again and type the key to save it.")
     overridden = [name for name, *_ in PROVIDER_KEYS if _in_environment(name) and saved.get(name)]
-    if overridden:
-        print(f"Note: {', '.join(overridden)} is also set in the environment, which takes precedence over the file.")
+    differing = [name for name in overridden if os.environ[name].strip() != saved[name].strip()]
+    if differing:
+        print(f"Note: {', '.join(differing)} is set in this terminal's environment to a different value from the "
+              "saved one. This terminal uses the environment value; other terminals use the saved one. To save "
+              "the new value, run setup again and type it at the prompt.")
+    matching = [name for name in overridden if name not in differing]
+    if matching:
+        print(f"Note: {', '.join(matching)} is also set in the environment, which takes precedence over the file.")
     if importlib.util.find_spec("openai") is None:
         print('OpenRouter support is not installed. Reinstall with the extra: "ternguard[openrouter]".')
     return 0

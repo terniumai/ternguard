@@ -297,6 +297,23 @@ class CommandTests(unittest.TestCase):
             self.assertIn("OpenRouter key (OPENROUTER_API_KEY): set in the environment only, not saved", out)
             self.assertNotIn("exported", shown.getvalue() + out)
 
+    def test_setup_says_when_an_exported_key_differs_from_the_saved_one(self):
+        with tempfile.TemporaryDirectory() as tmp, installed():
+            home = {paths.HOME_ENV: tmp}
+            answers = iter(["sk-or-synthetic", "sk-ant-synthetic"])
+            with mock.patch.dict(os.environ, home, clear=True), redirect_stdout(io.StringIO()):
+                cli.setup(prompt=lambda _text: next(answers))
+            exported = {**home, "OPENROUTER_API_KEY": "sk-or-exported", "ANTHROPIC_API_KEY": "sk-ant-synthetic"}
+            with mock.patch.dict(os.environ, exported, clear=True), redirect_stdout(io.StringIO()) as shown:
+                self.assertEqual(cli.setup(prompt=lambda _text: ""), 0)
+            out = shown.getvalue()
+            self.assertEqual(_dotenv.read_dotenv(Path(tmp) / ".env")["OPENROUTER_API_KEY"], "sk-or-synthetic")
+            self.assertIn("OPENROUTER_API_KEY is set in this terminal's environment to a different value", out)
+            self.assertIn("other terminals use the saved one", out)
+            self.assertIn("ANTHROPIC_API_KEY is also set in the environment", out)
+            self.assertNotIn("exported", out)
+            self.assertNotIn("synthetic", out)
+
     def test_setup_asks_again_for_a_value_that_cannot_be_a_key(self):
         with tempfile.TemporaryDirectory() as tmp, installed():
             answers = iter(["OPENROUTER_API_KEY=sk-or-synthetic", "sk-or-synthetic sk-or-synthetic",
