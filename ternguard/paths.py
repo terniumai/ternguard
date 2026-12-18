@@ -113,6 +113,11 @@ def dotenv_file(environ: Optional[Mapping[str, str]] = None) -> Path:
     return data_home(environ) / ".env"
 
 
+def setup_hint(environ: Optional[Mapping[str, str]] = None) -> str:
+    """SETUP_HINT plus the keys file this copy reads, which shows a different terminal or installation."""
+    return f"{SETUP_HINT} Keys file: {os.path.abspath(dotenv_file(environ))}"
+
+
 def transcript_dir() -> Path:
     """Conversations the dashboard can run: the Get started examples."""
     return EXAMPLE_TRANSCRIPTS
@@ -123,6 +128,7 @@ __all__ = [
     "EXAMPLE_TRANSCRIPTS",
     "HOME_ENV",
     "SETUP_HINT",
+    "setup_hint",
     "checkout_root",
     "data_home",
     "dotenv_file",

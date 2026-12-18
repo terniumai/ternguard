@@ -148,8 +148,11 @@ test.each([
   expect(within(chat).queryByRole("link", { name: "Open the chat app" }) !== null).toBe(link);
   const reported = within(chat).getByText(startReadyFixture.chat.last_reported.text);
   expect(reported.textContent).not.toMatch(/running/i);
-  expect(within(chat).getByText(startReadyFixture.chat.command)).toBeVisible();
-  expect(within(chat).getByRole("button", { name: "Copy code" })).toBeVisible();
+  expect(within(chat).queryByRole("button", { name: "Copy code" })).toBeNull();
+  const guide = within(chat).getByRole("link", { name: startReadyFixture.chat.launch.link.label });
+  expect(guide).toHaveAttribute("href", startReadyFixture.chat.launch.link.href);
+  expect(guide).toHaveAttribute("target", "_blank");
+  expect(guide).toHaveAttribute("rel", "noopener noreferrer");
   expect(within(chat).getByRole("link", { name: "View live chats" })).toHaveAttribute("href", "/sessions");
 });
 

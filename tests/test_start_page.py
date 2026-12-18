@@ -205,6 +205,17 @@ class GoldenTests(unittest.TestCase):
                 self.assertNotIn("running", json.dumps(chat["last_reported"]).lower(), name)
                 self.assertNotIn("state", chat)
 
+    def test_chat_card_links_the_quickstart_section_for_this_release(self):
+        from ternguard.ui import brand
+
+        for version, ref in (("0.1.0", "v0.1.0"), ("0.1.0rc2", "main")):
+            with mock.patch.multiple(brand, package_version=lambda v=version: v, guide_root=lambda: None):
+                self.assertEqual(brand.guide_url(start_page.CHAT_GUIDE),
+                                 f"{brand.repository_url()}/blob/{ref}/QUICKSTART.md#4-try-your-own-messages")
+        chat = self.views["start_ready"]["chat"]
+        self.assertNotIn("command", chat)
+        self.assertEqual(chat["launch"]["link"]["label"], "Quickstart guide")
+
     def test_recent_holds_at_most_three_rows_and_is_empty_on_an_empty_store(self):
         self.assertEqual(len(self.views["start_ready"]["recent"]), 3)
         self.assertEqual(self.views["start_first_visit"]["recent"], [])

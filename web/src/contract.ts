@@ -550,12 +550,14 @@ export interface StartView {
     link: Link;
   } | null;
   chat: {
-    command: string;
     address: string;
     /** GET answers a ChatCheck. */
     check_href: string;
     /** Written when the chat app starts; never a sign that it is running. */
     last_reported: { recorded: boolean; providers: string[]; text: string };
+    text: string;
+    /** A sentence around the guide link that says how to start the chat app; opens in a new tab. */
+    launch: { before: string; link: Link; after: string };
     demo_note: string;
     live_chats_href: string;
   };

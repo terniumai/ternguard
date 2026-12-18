@@ -248,8 +248,10 @@ class CommandTests(unittest.TestCase):
                 if os.name == "posix":
                     self.assertEqual(stat.S_IMODE((home / ".env").stat().st_mode), 0o600)
                 answers = iter(["sk-or-replaced", "sk-ant-synthetic"])
-                with redirect_stdout(io.StringIO()):
+                with redirect_stdout(io.StringIO()) as shown:
                     cli.setup(prompt=lambda _text: next(answers))
+                # Setup is run before the dashboard and before the chat app, so it names neither.
+                self.assertNotIn("ternguard start", shown.getvalue())
                 self.assertEqual(_dotenv.read_dotenv(home / ".env"),
                                  {"OPENROUTER_API_KEY": "sk-or-replaced", "ANTHROPIC_API_KEY": "sk-ant-synthetic"})
                 code, out = self.run_cli("info")
@@ -257,6 +259,55 @@ class CommandTests(unittest.TestCase):
             self.assertIn(f"Data folder: {home}", out)
             self.assertIn("OpenRouter key (OPENROUTER_API_KEY): saved", out)
             self.assertNotIn("synthetic", out)
+
+    def test_chat_reads_the_keys_setup_saved_in_another_terminal(self):
+        from ternguard.chat.app import main as chat_main
+
+        class PastTheKeyCheck(Exception):
+            pass
+
+        with tempfile.TemporaryDirectory() as tmp, installed():
+            home = {paths.HOME_ENV: str(Path(tmp) / "home")}
+            answers = iter(["sk-or-synthetic", "sk-ant-synthetic"])
+            with mock.patch.dict(os.environ, home, clear=True), redirect_stdout(io.StringIO()):
+                cli.setup(prompt=lambda _text: next(answers))
+            # `export NAME=` and a Compose passthrough leave a blank variable behind.
+            for extra in ({}, {"OPENROUTER_API_KEY": "", "ANTHROPIC_API_KEY": " "}):
+                with self.subTest(extra=extra), mock.patch.dict(os.environ, {**home, **extra}, clear=True), \
+                        mock.patch("importlib.util.find_spec", return_value=object()), \
+                        mock.patch("ternguard.chat.app.paths.ensure_data_home", side_effect=PastTheKeyCheck), \
+                        self.assertRaises(PastTheKeyCheck):
+                    chat_main([])
+                with mock.patch.dict(os.environ, {**home, **extra}, clear=True):
+                    code, out = self.run_cli("info")
+                self.assertIn("OpenRouter key (OPENROUTER_API_KEY): saved", out)
+
+    def test_setup_says_when_a_key_exists_only_in_this_terminal(self):
+        with tempfile.TemporaryDirectory() as tmp, installed():
+            env = {paths.HOME_ENV: tmp, "OPENROUTER_API_KEY": "sk-or-exported"}
+            prompts = []
+            with mock.patch.dict(os.environ, env, clear=True):
+                with redirect_stdout(io.StringIO()) as shown:
+                    self.assertEqual(cli.setup(prompt=lambda text: prompts.append(text) or ""), 0)
+                code, out = self.run_cli("info")
+            self.assertEqual(_dotenv.read_dotenv(Path(tmp) / ".env"), {})
+            self.assertIn("not saved", prompts[0])
+            self.assertIn("OPENROUTER_API_KEY is set only in this terminal's environment and is not saved",
+                          shown.getvalue())
+            self.assertIn("OpenRouter key (OPENROUTER_API_KEY): set in the environment only, not saved", out)
+            self.assertNotIn("exported", shown.getvalue() + out)
+
+    def test_setup_asks_again_for_a_value_that_cannot_be_a_key(self):
+        with tempfile.TemporaryDirectory() as tmp, installed():
+            answers = iter(["OPENROUTER_API_KEY=sk-or-synthetic", "sk-or-synthetic sk-or-synthetic",
+                            "\x1b[200~sk-or-synthetic", "sk-or-synthetic", ""])
+            with mock.patch.dict(os.environ, {paths.HOME_ENV: tmp}, clear=True), \
+                    redirect_stdout(io.StringIO()) as shown:
+                self.assertEqual(cli.setup(prompt=lambda _text: next(answers)), 0)
+            self.assertEqual(_dotenv.read_dotenv(Path(tmp) / ".env"), {"OPENROUTER_API_KEY": "sk-or-synthetic"})
+            self.assertEqual(shown.getvalue().count("Not saved:"), 3)
+            self.assertIn("OpenRouter key (OPENROUTER_API_KEY): saved", shown.getvalue())
+            self.assertIn("Anthropic key (ANTHROPIC_API_KEY): missing", shown.getvalue())
 
     def test_the_api_command_saves_missing_local_keys_once(self):
         keys = {"TERNGUARD_STATE_KEY", "TERNGUARD_API_KEYS", "TERNGUARD_DIAGNOSTIC_API_KEYS", "TERNGUARD_API_KEY"}
@@ -343,6 +394,7 @@ class CommandTests(unittest.TestCase):
             with mock.patch("ternguard.chat.app.paths.dotenv_file", return_value=Path(os.devnull)):
                 chat_main([])
         self.assertIn('Run "ternguard setup"', err.getvalue())
+        self.assertIn(f"Keys file: {os.path.abspath(os.devnull)}", err.getvalue())
 
     def test_setup_makes_an_existing_keys_file_owner_only(self):
         if os.name != "posix":

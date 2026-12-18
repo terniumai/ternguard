@@ -27,6 +27,7 @@ EXAMPLE_FIELD = "example_id"
 # Exactly these fields make an example form; anything else is not one.
 EXAMPLE_FORM_FIELDS = frozenset({EXAMPLE_FIELD, RETURN_FIELD, "_csrf"})
 HEALTH_HREF = "/configuration#provider-health"
+CHAT_GUIDE = "QUICKSTART.md#4-try-your-own-messages"
 CHAT_PORT_SETTING = "TERNGUARD_CHAT_PORT"
 DEFAULT_CHAT_PORT = 8766  # the chat launcher's default
 CHAT_CHECK_TIMEOUT = 1.0
@@ -284,11 +285,15 @@ def start_view(*, readiness: Readiness, transcript_dir: Path, chat_snapshot: Any
         },
         "error": _error(query),
         "chat": {
-            "command": chat_command(),
             "address": chat_address(environ),
             "check_href": "/?check=chat",
             "last_reported": _last_reported(chat_snapshot, provider_labels),
-            "demo_note": "The chat app is a demo for trying messages; it is not how a product connects to ternguard.",
+            "text": "The chat app lets you try your own messages and analyzes the conversation live. If it detects "
+                    "risk, the shield next to the reply turns yellow (medium) or red (high). It can also replace a "
+                    "harmful reply with more appropriate wording. Review the analysis under Live chats.",
+            "launch": {"before": "To launch the chat app, see the ",
+                       "link": {"label": "Quickstart guide", "href": guide_url(CHAT_GUIDE)}, "after": "."},
+            "demo_note": "The chat app is a demo; it is not how a product connects to ternguard.",
             "live_chats_href": "/sessions",
         },
         "connect": {
@@ -304,7 +309,7 @@ def start_view(*, readiness: Readiness, transcript_dir: Path, chat_snapshot: Any
 CHAT_STATES = {
     "running": ("Running", "The chat app answered its health check."),
     "protected": ("Running, sign-in required", "The chat app answered and asks for a sign-in."),
-    "not_reachable": ("Not reachable", "Nothing answered at this address. Start the chat app with the command above."),
+    "not_reachable": ("Not reachable", "Nothing answered at this address. To start the chat app, see the Quickstart guide."),
 }
 
 

@@ -48,6 +48,15 @@ class LoadDotenvTests(unittest.TestCase):
                 self.assertEqual((os.environ["TG_DOTENV_NEW"], os.environ["TG_DOTENV_SET"]), ("quoted", "real"))
                 self.assertNotIn("", os.environ)
 
+    def test_a_blank_variable_does_not_hide_a_saved_value(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / ".env"
+            path.write_text("TG_DOTENV_EMPTY=from-file\nTG_DOTENV_SPACE=from-file\nTG_DOTENV_SET=from-file\n")
+            with mock.patch.dict(os.environ, {"TG_DOTENV_EMPTY": "", "TG_DOTENV_SPACE": " ", "TG_DOTENV_SET": "real"}):
+                load_dotenv(path)
+                self.assertEqual([os.environ[f"TG_DOTENV_{name}"] for name in ("EMPTY", "SPACE", "SET")],
+                                 ["from-file", "from-file", "real"])
+
 
     def test_reads_a_byte_order_mark_crlf_and_utf16_as_windows_editors_write_them(self):
         with tempfile.TemporaryDirectory() as tmp:

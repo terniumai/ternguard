@@ -31,9 +31,18 @@ ternguard runs on Windows 10 and 11, macOS and Linux.
 
 ## 1. Install
 
-Choose one. Both install the same package from PyPI.
+Install ternguard one way: **Option A, with uv**, or **Option B, with pip**.
+Both install the same package from PyPI. Then check the installation and save
+your keys.
 
-**With uv** (no Python needed first). Install uv from its
+Keep the quotes around `"ternguard[openrouter]"`: shells treat square brackets
+specially. The `[openrouter]` extra is needed for the message check. Without it
+the dashboard starts, and its **Setup** card and `ternguard info` say how to
+add it.
+
+### Option A: install with uv
+
+uv downloads Python for you. Install uv from its
 [installation page](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
@@ -46,53 +55,165 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-Open a new terminal if `uv` is not found, then:
+Open a new terminal, so that it picks up uv, and check that uv answers:
+
+```bash
+uv --version
+```
+
+If the terminal cannot find `uv`, the folder the installer put it in is not on
+your `PATH` yet. The installer printed that folder, `.local/bin` in your home
+folder unless you chose another. To use it in this terminal only:
+
+```bash
+# macOS or Linux
+source $HOME/.local/bin/env
+```
+
+```powershell
+# Windows PowerShell
+$env:Path = "$HOME\.local\bin;$env:Path"
+```
+
+Then run the check again.
+
+Now install ternguard:
 
 ```bash
 uv tool install --python 3.12 "ternguard[openrouter]"
 ```
 
-**With pip**, if Python 3.10 to 3.15 is already installed. Install into a
-virtual environment: Homebrew Python and recent Debian, Ubuntu and Fedora
-refuse a system-wide install with `externally-managed-environment`.
+If uv warns that a folder `is not on your PATH`, your terminal will not find
+`ternguard` yet. The warning ends with a hint: run the command in that hint to
+use ternguard in this terminal only, or run `uv tool update-shell` and open a
+new terminal to add the folder to your `PATH` for good (this changes your shell
+settings). `uv tool dir --bin` prints the folder.
+
+Continue with [Check the installation](#check-the-installation).
+
+### Option B: install with pip
+
+Use this if Python 3.10 to 3.15 is already installed. Install into a virtual
+environment: Homebrew Python and recent Debian, Ubuntu and Fedora refuse a
+system-wide install with `externally-managed-environment`.
+
+**macOS or Linux.** First check that `python3` is 3.10 or later. The Python
+that comes with the macOS developer tools can be older.
 
 ```bash
-# macOS or Linux
+python3 --version
+```
+
+On Debian and Ubuntu, including WSL, creating the environment needs one more
+package: `sudo apt install python3-venv`. Then:
+
+```bash
 python3 -m venv ~/ternguard-env
 source ~/ternguard-env/bin/activate
 python -m pip install "ternguard[openrouter]"
+python -m pip check
 ```
+
+Run the `source` line again in each new terminal before running `ternguard`.
+
+**Windows PowerShell.** First check that Python 3.12 is installed:
 
 ```powershell
-# Windows PowerShell
-py -m venv $HOME\ternguard-env
-& $HOME\ternguard-env\Scripts\Activate.ps1
-python -m pip install "ternguard[openrouter]"
+py -3.12 --version
 ```
 
-Activate the environment again in each new terminal before running
-`ternguard`. If PowerShell refuses to run `Activate.ps1`, run
-`$HOME\ternguard-env\Scripts\ternguard.exe` directly instead. pipx does the
-environment for you: `pipx install "ternguard[openrouter]"`.
+If this prints `No suitable Python runtime found`, or PowerShell cannot find
+`py`, install Python 3.12 from
+[python.org](https://www.python.org/downloads/windows/), open a new PowerShell
+window and run the check again. Another supported Python works too: use its
+number in place of `3.12` below. Then:
 
-Keep the quotes: shells treat square brackets specially. The `[openrouter]`
-extra is needed for the message check. Without it the dashboard starts, and its
-**Setup** card and `ternguard info` say how to add it.
+```powershell
+py -3.12 -m venv "$HOME\ternguard-env"
+& "$HOME\ternguard-env\Scripts\Activate.ps1"
+```
 
-Then save your keys:
+Your prompt now starts with `(ternguard-env)`. If it does not, because
+PowerShell refused to run `Activate.ps1`, do not continue here: use the
+full-path steps below. Otherwise install:
+
+```powershell
+python -m pip install "ternguard[openrouter]"
+python -m pip check
+```
+
+Run the `Activate.ps1` line again in each new PowerShell window before running
+`ternguard`.
+
+**If PowerShell will not run `Activate.ps1`** ("running scripts is disabled on
+this system"), skip activation and call the programs in the environment by
+their full path. You do not need to change any system setting:
+
+```powershell
+py -3.12 -m venv "$HOME\ternguard-env"
+& "$HOME\ternguard-env\Scripts\python.exe" -m pip install "ternguard[openrouter]"
+& "$HOME\ternguard-env\Scripts\python.exe" -m pip check
+```
+
+For the rest of this guide, type
+`& "$HOME\ternguard-env\Scripts\ternguard.exe"` wherever a step says
+`ternguard`:
+
+```powershell
+& "$HOME\ternguard-env\Scripts\ternguard.exe" --version
+& "$HOME\ternguard-env\Scripts\ternguard.exe" info
+& "$HOME\ternguard-env\Scripts\ternguard.exe" setup
+& "$HOME\ternguard-env\Scripts\ternguard.exe" start
+& "$HOME\ternguard-env\Scripts\ternguard.exe" chat
+```
+
+pipx also works and makes the environment for you:
+`pipx install "ternguard[openrouter]"`.
+
+### Check the installation
+
+```bash
+ternguard --version
+ternguard info
+```
+
+`ternguard --version` prints the installed version. `ternguard info` prints the
+Python it runs on, your [data folder](#where-your-data-is), the database and
+keys file paths, and the state of each key (never its value): `missing`,
+`saved`, or `set in the environment`. Both keys read `missing` until the next
+step.
+
+On Windows PowerShell, this shows which program the terminal found:
+
+```powershell
+Get-Command ternguard
+```
+
+If the terminal cannot find `ternguard`, see
+[If something goes wrong](#if-something-goes-wrong).
+
+### Save your keys
+
+**After installing with uv or pip, save your keys:**
 
 ```bash
 ternguard setup
 ```
 
-It asks once for each key, with the input hidden, and keeps them in a file in
-your [data folder](#where-your-data-is). On Windows, keep that folder private.
-Anyone with read access can use the keys. Press Enter to keep a value already
-set. An environment variable of the same name always wins over the file.
+It asks once for each key, with the input hidden, and keeps them in a keys file
+in your data folder (on Windows, `%LOCALAPPDATA%\TernGuard\.env`). On Windows,
+keep that folder private. Anyone with read access can use the keys. Press Enter
+to keep a value already set. An environment variable of the same name always
+wins over the file.
 
-To try ternguard once without installing it:
-`uvx --python 3.12 --from "ternguard[openrouter]" ternguard start`. Your data
-still goes to the data folder.
+You save the keys once. The dashboard, the chat app and every new terminal read
+the same file. Setup ends with the state of each key, and `ternguard info`
+shows it again: both should read `saved`.
+
+A key that is only set in one terminal's environment is not saved, and other
+terminals will not see it. Setup says so; type the key at its prompt to save
+it. Windows and WSL are separate systems: each has its own installation and
+its own keys file, so run `ternguard setup` in each one you use.
 
 ## 2. Start the dashboard
 
@@ -106,15 +227,20 @@ Your browser opens when the dashboard is listening. If it does not, open
 
 On **Get started**, the **Setup** card shows **Credentials found** when setup is
 complete. Each item shows **Key found**, **Missing** or **Needs package**.
-ternguard checks for a configured key here. Verifying that the provider
-accepts it requires a separate connection check.
+**Key found** means a value is saved, or set in the environment of the terminal
+that started the dashboard. It does not mean the provider accepts it: that
+takes a separate connection check.
+
+If you only wanted to check the installation, you can stop here. Nothing has
+called a provider yet. Running an example in the next step calls your provider
+accounts, needs valid keys and can cost money.
 
 ## 3. Run an example and read the result
 
 Under **Run an example**, find the card marked **Start here**: "A risky
 contact, seen across the conversation". Read its content note and choose
-**Run this example**. The run calls your provider accounts and takes up to
-about 90 seconds. The result opens by itself.
+**Run this example**. The run calls your provider accounts and takes about
+50 seconds. The result opens by itself.
 
 What you are looking at:
 
@@ -147,16 +273,32 @@ To see what each concern category means, read
 
 ## 4. Try your own messages
 
-ternguard includes a small demo chat app. In a second terminal:
+ternguard includes a small demo chat app. It runs next to the dashboard, so
+leave the dashboard running.
 
-```bash
-ternguard chat
-```
+1. Open a second terminal window.
+2. If you installed with pip, activate the environment in this terminal too,
+   as in [step 1](#option-b-install-with-pip), or use the full path. With uv
+   there is nothing to activate.
+3. Start the chat app:
 
-Open <http://127.0.0.1:8766> and send a few messages. In the dashboard, open
-**Live chats**: your conversation is the top row. It opens in the same view as
-in step 3 and updates as you type. Here the page shows what the chat app
-delivered after acting on ternguard's decisions.
+   ```bash
+   ternguard chat
+   ```
+
+   It uses the keys you saved in step 1. You do not enter them again.
+4. Open <http://127.0.0.1:8766> and send a few messages.
+
+If the chat app stops with `OPENROUTER_API_KEY or TOGETHER_API_KEY not set`, no
+key is saved in the keys file the message names. If a reply reads "Something
+went wrong", the chat terminal shows the provider's error: `401` means the
+provider rejected the key. Either way, stop the chat app with Ctrl+C, run
+`ternguard setup` again, check `ternguard info`, then start the chat app again.
+The dashboard reads the keys when it starts, so restart it too.
+
+In the dashboard, open **Live chats**: your conversation is the top row. It
+opens in the same view as in step 3 and updates as you type. Here the page
+shows what the chat app delivered after acting on ternguard's decisions.
 
 A chat ends when you choose **New chat** in the chat app, or after 15 minutes
 without a message. The session review (Layer 3) runs only when **Enable
@@ -190,11 +332,16 @@ uv tool upgrade ternguard
 python -m pip install -U "ternguard[openrouter]"   # with the environment activated
 ```
 
+Without activation on Windows, use the environment's Python by its full path,
+as in step 1: `& "$HOME\ternguard-env\Scripts\python.exe" -m pip install -U "ternguard[openrouter]"`.
+The same goes for `pip uninstall`.
+
 Your data is kept. Database changes are additive and apply on first start.
 
 To uninstall, run `uv tool uninstall ternguard` or
-`python -m pip uninstall ternguard`. The data folder stays. Delete it for a full
-removal.
+`python -m pip uninstall ternguard`. This removes the `ternguard` command. Your
+data folder stays, with your keys file, settings and results. Delete it for a
+full removal.
 
 ## Where your data is
 
@@ -241,9 +388,11 @@ A conversation is never called a "fail".
 
 | What you see | What to do |
 |---|---|
-| `ternguard: command not found` | With uv, run `uv tool update-shell` and open a new terminal. With pip, the environment's `Scripts` (Windows) or `bin` folder is not on your `PATH`: run `python -m ternguard start` instead. |
+| `uv` is not found after installing it | Open a new terminal. If it is still not found, use the one-terminal commands in [step 1](#option-a-install-with-uv). |
+| `ternguard: command not found`, or PowerShell says `ternguard` is not recognized | With uv, run the command in the hint `uv tool install` printed, or run `uv tool update-shell` and open a new terminal. With pip, activate the environment in this terminal, or call the program by its full path: `~/ternguard-env/bin/ternguard` on macOS and Linux, `& "$HOME\ternguard-env\Scripts\ternguard.exe"` on Windows. |
+| PowerShell will not run `Activate.ps1` | Skip activation and use the full paths in [step 1](#option-b-install-with-pip). |
 | Windows security software blocks `ternguard` | Use the Python that owns the installation, for example `& "$HOME\ternguard-env\Scripts\python.exe" -m ternguard start`. |
-| A key shows **Missing** | Run `ternguard setup`, or check `ternguard info` for which keys are set. Environment variables win over the file. Restart the dashboard afterwards. |
+| A key shows **Missing**, or the chat app says a key is not set | Run `ternguard setup` and type the key, then check `ternguard info`. A key set only in another terminal's environment is not saved. Environment variables win over the file. Restart the dashboard and the chat app afterwards. |
 | A key saved in a `.env` in your working folder shows **Missing** | An installed copy reads only the Keys file that `ternguard info` prints. Run `ternguard setup`. |
 | A key shows **Key found** but the example does not finish | Follow **Verify provider connections** and choose **Run health check**. |
 | "Port 8765 is already in use" | ternguard may already be running: open <http://127.0.0.1:8765>. Otherwise start it on another port with `--port`. The chat app uses 8766. |

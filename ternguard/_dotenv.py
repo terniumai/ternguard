@@ -3,7 +3,7 @@
 Stdlib only, deliberately: this runs before any project dependency is
 guaranteed installed. Values already present in the real environment always
 win — ``.env`` only fills gaps, so ``FOO=x python tools/foo.py`` still
-overrides whatever ``.env`` has.
+overrides whatever ``.env`` has. A blank variable counts as a gap.
 """
 
 from __future__ import annotations
@@ -41,7 +41,9 @@ def read_dotenv(path: str | Path) -> dict[str, str]:
 
 def load_dotenv(path: str | Path) -> None:
     for key, value in read_dotenv(path).items():
-        os.environ.setdefault(key, value)
+        # `export NAME=` and a Compose passthrough leave a blank variable; it must not hide a saved key.
+        if not os.environ.get(key, "").strip():
+            os.environ[key] = value
 
 
 def fill_blank_values(path: str | Path, values: dict[str, str], *, replace: bool = False) -> None:

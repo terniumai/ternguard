@@ -102,7 +102,8 @@ def check_contents(wheel: Path | None, sdist: Path | None) -> None:
         docs = {n for n in names if n.startswith("docs/")}
         check(docs == BENCHMARK_ASSETS, "sdist docs contain only the approved benchmark assets",
               str(sorted(docs ^ BENCHMARK_ASSETS)))
-        for member in ("pyproject.toml", "LICENSE", "NOTICE", *LLAMA_LICENSES, "ternguard/static/operator/operator.js"):
+        for member in ("pyproject.toml", "README.md", "QUICKSTART.md", "LICENSE", "NOTICE", *LLAMA_LICENSES,
+                       "ternguard/static/operator/operator.js"):
             check(member in names, f"sdist contains {member}")
         found = [n for n in names if examples.match(n)]
         check(len(found) == 4, "sdist has exactly 4 example transcripts", str(found))

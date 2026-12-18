@@ -28,7 +28,7 @@ from typing import Any, Optional
 from urllib.parse import parse_qs, unquote, urlparse
 
 from .. import paths
-from ..paths import SETUP_HINT
+from ..paths import setup_hint
 from ..alerts import AlertDispatcher
 from ..audit import EventStore
 from ..core import serving
@@ -733,10 +733,10 @@ def main(argv: Optional[list[str]] = None, *, prog: Optional[str] = None) -> Non
     together_key = os.environ.get("TOGETHER_API_KEY", "")
     anthropic_key = os.environ.get("ANTHROPIC_API_KEY", "")
     if not openrouter_key and not together_key:
-        print("ERROR: OPENROUTER_API_KEY or TOGETHER_API_KEY not set." + SETUP_HINT, file=sys.stderr)
+        print("ERROR: OPENROUTER_API_KEY or TOGETHER_API_KEY not set." + setup_hint(), file=sys.stderr)
         sys.exit(1)
     if not anthropic_key:
-        print("ERROR: ANTHROPIC_API_KEY not set." + SETUP_HINT, file=sys.stderr)
+        print("ERROR: ANTHROPIC_API_KEY not set." + setup_hint(), file=sys.stderr)
         sys.exit(1)
     l1_backend_module = "openai" if openrouter_key else "together"
     if importlib.util.find_spec(l1_backend_module) is None:

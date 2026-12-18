@@ -240,8 +240,14 @@ export function StartScreen({ view, csrf, chat, onCheckChat, running = null, pro
               <div><Button variant="primary" size="compact" href={view.connect.link.href}>{view.connect.link.label}</Button></div>
             </Card>
             <Card title="Try the chat demo" className="op-chat-card">
-              <p>{view.chat.demo_note}</p>
-              <CodeBlock code={view.chat.command} />
+              <p>
+                {view.chat.text} {view.chat.launch.before}
+                <a className="op-link" href={view.chat.launch.link.href} target="_blank" rel="noopener noreferrer">
+                  {view.chat.launch.link.label}
+                </a>
+                {view.chat.launch.after}
+              </p>
+              <p className="op-muted">{view.chat.demo_note}</p>
               <p className="op-chat-status">
                 <strong>Now:</strong> {status.label}. {status.detail}
               </p>

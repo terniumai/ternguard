@@ -170,6 +170,32 @@ class DocumentLinkTests(unittest.TestCase):
             self.assertIn('srcset="ternguard/static/brand/ternguard-logo-dark.svg"', text, name)
             self.assertNotIn("endorsed", text.lower(), name)
 
+    def test_dashboard_links_into_the_quickstart_hit_a_heading(self):
+        from ternguard.ui import start_page
+
+        name, _, anchor = start_page.CHAT_GUIDE.partition("#")
+        self.assertIn(anchor, _anchors(ROOT / name))
+
+    def test_quickstart_powershell_lines_run_as_written(self):
+        text = (ROOT / "QUICKSTART.md").read_text(encoding="utf-8")
+        blocks = re.findall(r"```powershell\n(.*?)```", text, re.DOTALL)
+        programs = [line for block in blocks for line in block.splitlines() if "\\Scripts\\" in line]
+        self.assertGreater(len(programs), 6)
+        # PowerShell runs a quoted path only after the call operator.
+        self.assertEqual([line for line in programs if "-m venv" not in line and not line.startswith('& "$HOME\\')], [])
+        inline = re.findall(r"`([^`\n]*\\Scripts\\[^`\n]*)`", "\n".join(_prose(text)))
+        self.assertEqual([code for code in inline if code.startswith("$HOME")], [])
+
+    def test_quickstart_separates_installing_from_saving_keys(self):
+        text = (ROOT / "QUICKSTART.md").read_text(encoding="utf-8")
+        install, keys = text.index("### Option B: install with pip"), text.index("### Save your keys")
+        self.assertLess(install, keys)
+        self.assertIn("**After installing with uv or pip, save your keys:**", text[keys:])
+        self.assertNotIn("uvx", text)
+        # The full-path route covers every command of the first run.
+        for command in ("--version", "info", "setup", "start", "chat"):
+            self.assertIn(f'& "$HOME\\ternguard-env\\Scripts\\ternguard.exe" {command}\n', text, command)
+
     def test_readme_points_to_the_quickstart_without_repeating_its_steps(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("(QUICKSTART.md)", readme[:readme.index("## Why this exists")])

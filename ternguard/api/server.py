@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 from ..anthropic_backend import AnthropicMessagesBackend
 from ..core import serving
 from ..layer1.guard import OpenRouterBackend, TogetherAIBackend
-from ..paths import SETUP_HINT
+from ..paths import setup_hint
 from .service import ApiError, ModerationService
 
 logger = logging.getLogger(__name__)
@@ -271,9 +271,9 @@ def build_app(environ: Mapping[str, str]) -> ModerationApp:
     together_key = environ.get("TOGETHER_API_KEY", "")
     anthropic_key = environ.get("ANTHROPIC_API_KEY", "")
     if not openrouter_key and not together_key:
-        raise StartupError("OPENROUTER_API_KEY or TOGETHER_API_KEY is not set (Layer 1)." + SETUP_HINT)
+        raise StartupError("OPENROUTER_API_KEY or TOGETHER_API_KEY is not set (Layer 1)." + setup_hint())
     if not anthropic_key:
-        raise StartupError("ANTHROPIC_API_KEY is not set (Layer 2)." + SETUP_HINT)
+        raise StartupError("ANTHROPIC_API_KEY is not set (Layer 2)." + setup_hint())
 
     try:
         l1_backend = OpenRouterBackend(api_key=openrouter_key) if openrouter_key else TogetherAIBackend(api_key=together_key)

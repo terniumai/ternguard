@@ -66,12 +66,25 @@ SERVERS: dict[str, tuple[Callable[[list[str]], None], str]] = {
 }
 
 
+def _in_environment(name: str) -> bool:
+    return bool(os.environ.get(name, "").strip())
+
+
 def _key_source(name: str, saved: dict[str, str]) -> str:
-    if os.environ.get(name):
-        return "set in the environment"
+    if _in_environment(name):
+        return "set in the environment" if saved.get(name) else "set in the environment only, not saved"
     if saved.get(name):
         return "saved"
     return "missing"
+
+
+def _key_problem(value: str) -> str:
+    """Why a pasted value cannot be a provider key; empty when it can."""
+    if any(ch.isspace() or not ch.isprintable() for ch in value):
+        return "it contains a space or a control character"
+    if re.match(r"[A-Za-z_][A-Za-z0-9_]*=", value):
+        return "it starts with a variable name"
+    return ""
 
 
 def info() -> int:
@@ -115,7 +128,12 @@ def setup(prompt: Callable[[str], str] = getpass.getpass) -> int:
     try:
         for name, provider, purpose in PROVIDER_KEYS:
             state = _key_source(name, saved)
-            value = prompt(f"{provider} API key for {purpose} [{state}]: ").strip()
+            while True:
+                value = prompt(f"{provider} API key for {purpose} [{state}]: ").strip()
+                problem = _key_problem(value)
+                if not problem:
+                    break
+                print(f"Not saved: {problem}. Paste only the key, or press Enter to skip.")
             if value:
                 updates[name] = value
     except (EOFError, KeyboardInterrupt):
@@ -132,12 +150,18 @@ def setup(prompt: Callable[[str], str] = getpass.getpass) -> int:
             os.chmod(env_file, 0o600)
         except OSError as exc:
             print(f"Warning: could not make {os.path.abspath(env_file)} readable only by you: {exc.strerror or exc}")
-    overridden = [name for name, *_ in PROVIDER_KEYS if os.environ.get(name)]
+    saved = read_dotenv(env_file)
+    for name, provider, _purpose in PROVIDER_KEYS:
+        print(f"{provider} key ({name}): {_key_source(name, saved)}")
+    unsaved = [name for name, *_ in PROVIDER_KEYS if _in_environment(name) and not saved.get(name)]
+    if unsaved:
+        print(f"Note: {', '.join(unsaved)} is set only in this terminal's environment and is not saved. Other "
+              "terminals will not see it: run setup again and type the key to save it.")
+    overridden = [name for name, *_ in PROVIDER_KEYS if _in_environment(name) and saved.get(name)]
     if overridden:
         print(f"Note: {', '.join(overridden)} is also set in the environment, which takes precedence over the file.")
     if importlib.util.find_spec("openai") is None:
         print('OpenRouter support is not installed. Reinstall with the extra: "ternguard[openrouter]".')
-    print("Next: ternguard start")
     return 0
 
 

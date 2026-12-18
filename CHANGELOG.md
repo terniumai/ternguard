@@ -18,30 +18,7 @@ disclosure. Report vulnerabilities and guardrail bypasses privately through
 
 ## [Unreleased]
 
-- On Windows, failed updates to a read-only keys file leave no temporary copy. The CLI reports inaccessible data paths without a traceback.
-- Chat and the dashboard retry a temporary SQLite lock when starting together on a fresh database.
-- The API and chat return early HTTP errors more reliably on Windows when a request body is still arriving.
-
-- Use lowercase ternguard in the CLI, dashboard, chat and documentation. Existing data directories stay the same.
-- Identify the bundled Llama Guard prompt wording and its license in the package metadata and notices.
-- Record the approver as unknown for the three eating-disorder reply templates.
-- The K–8, Grades 3–5 and Grades 6–8 policy files no longer name or link the papers that informed them;
-  [docs/citations.md](docs/citations.md) lists the sources. Rules, categories and thresholds are unchanged,
-  but the content hashes of these five policies change, so runs before and after this change show
-  `policy_content_differs` when compared.
-- `ternguard api` fills blank local keys and uses them on the first start. Both the CLI and `make moderation-api` keep server credentials supplied through the environment out of the keys file.
-- The Setup help now uses the dashboard’s **Key found** label.
-- The dashboard's Integrate page gives an installed copy `ternguard api` and a health check instead of `make` targets.
-- Missing-key and missing-extra errors from `ternguard chat` and `ternguard api` name `ternguard setup` and the install command.
-- A `.env` saved by Notepad or PowerShell (byte-order mark, UTF-16, CRLF) is read correctly.
-- A data folder ternguard cannot write stops the servers with one line instead of a traceback.
-- Managed-state mode starts on Windows: its owner-only file check applies only where file modes exist.
-- Guide links from a pre-release point at `main` instead of a tag that does not exist.
-- In-page links in the README on PyPI open the matching section on GitHub.
-- `OPENROUTER_BASE_URL` points the message check at a proxy or a local stand-in.
-- Python 3.13, 3.14 and 3.15 are tested and listed as supported.
-
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-17
 
 First public release. ternguard is open-source, layered content moderation for LLM applications used by
 children and teenagers. It runs on your own machine or server and uses your own AI provider accounts. The
@@ -64,14 +41,17 @@ replies to deliver. Read the [known limitations](README.md#known-limitations) be
 - **A recommendation for every turn.** The checks recommend PASS, STEER (deliver, and guide the next reply)
   or BLOCK (use reviewed replacement wording). See [how a decision is made](docs/signal-computation.md).
 - **Age-band policies** for grades 3–5, 6–8 and 9–12, kept as plain, versioned text that you can read and
-  override. See the [category reference](docs/category-reference.md).
+  override. See the [category reference](docs/category-reference.md). The sources that informed them are
+  listed in [docs/citations.md](docs/citations.md).
+- **Llama Guard prompt and licences.** The Layer 1 prompts use Meta's published Llama Guard prompt template.
+  The Llama 2 and Llama 4 community licences ship with the package and are named in its notices.
 
 ### Moderation API
 
-- **`POST /v1/moderate` and `GET /v1/health`**, contract version 1, started with `ternguard api`. Your
-  backend sends each completed exchange with a client key and gets back what was found in the user's
-  message, what was found in the reply and how the conversation is developing. A signed state token
-  carries tracked concerns from one exchange to the next.
+- **`POST /v1/moderate` and `GET /v1/health`**, contract version 1, started with `ternguard api`, which
+  creates its local server keys on first start. Your backend sends each completed exchange with a client key
+  and gets back what was found in the user's message, what was found in the reply and how the conversation
+  is developing. A signed state token carries tracked concerns from one exchange to the next.
 - **Guides for connecting a product:** the [integration guide](docs/integration-guide.md),
   [API reference](docs/api-contract.md) and [deployment guide](docs/deployment-guide.md), with
   [`examples/moderate_http.py`](examples/moderate_http.py) as a file to copy from.
@@ -82,17 +62,27 @@ replies to deliver. Read the [known limitations](README.md#known-limitations) be
 
 - **Operator dashboard** (`ternguard start`). Get started runs four example conversations on your own
   provider keys. Results and Live chats show each conversation with its outcome, a risk summary and one
-  card per exchange with the decision. Integrate has a quick start and a connection check for the API.
+  card per exchange with the decision. Integrate has a quick start and a connection check for the API. The
+  chat demo card says what the chat app shows and links to the Quickstart steps for starting it.
 - **Live chat app** (`ternguard chat`). A chat that checks each exchange and shows detected risk as a green,
   yellow or red shield on each reply. Its conversations appear in the dashboard while they run.
 
 ### Install and run
 
 - **From PyPI with pip or uv, with no git clone:** `uv tool install --python 3.12 "ternguard[openrouter]"`,
-  or `pip install "ternguard[openrouter]"` in a virtual environment. Python 3.10 to 3.12 on Windows 10 and
-  11, macOS and Linux.
+  or `pip install "ternguard[openrouter]"` in a virtual environment. Python 3.10 to 3.15 on Windows 10 and
+  11, macOS and Linux (Windows on Arm needs Python 3.11 or later).
+- **Step-by-step [Quickstart](QUICKSTART.md).** Separate uv and pip paths, Windows PowerShell steps that also work
+  when scripts are blocked, and the chat demo. The source archive includes it.
 - **One command:** `ternguard start`, `chat`, `api`, `setup` (saves your provider keys from a hidden prompt)
   and `info`.
+- **Clear first-run errors.** A missing key or missing extra names `ternguard setup`, the keys file it read and
+  the install command. Setup ends with the state of each key and says when a key is set only in one terminal.
+  A data folder or keys file that cannot be written stops with one line instead of a traceback.
+- **Windows details handled.** A `.env` saved by Notepad or PowerShell (byte-order mark, UTF-16, CRLF) is
+  read correctly, chat and the dashboard can start together on a fresh database, refused requests still
+  return their error, and managed conversation state starts on Windows.
+- **`OPENROUTER_BASE_URL`** points the message check at a proxy.
 - **Your data stays in a per-user folder** outside the installation, so upgrades keep it. `TERNGUARD_HOME`
   moves it.
 - **Docker and a source checkout** also work. A checkout adds the tests and the `make` targets.
@@ -128,5 +118,7 @@ replies to deliver. Read the [known limitations](README.md#known-limitations) be
   `--help`. With a configured client key and a running API, invoking it sends a
   moderation request and can incur provider charges. For usage, read the
   [integration guide](docs/integration-guide.md).
+- The three eating-disorder replacement replies have no recorded clinical review; their approver is recorded
+  as unknown.
 
 [Unreleased]: https://github.com/terniumai/ternguard/commits/main/

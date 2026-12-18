@@ -1,5 +1,6 @@
 # The test modules need fixtures and helpers the sdist does not carry.
 prune tests
+include QUICKSTART.md
 include licenses/LLAMA-2-COMMUNITY-LICENSE.txt
 include licenses/LLAMA-4-COMMUNITY-LICENSE.txt
 include docs/Benchmark-table_2026-12-08.pdf

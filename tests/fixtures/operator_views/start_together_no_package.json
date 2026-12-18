@@ -2,14 +2,22 @@
   "chat": {
     "address": "http://127.0.0.1:8766",
     "check_href": "/?check=chat",
-    "command": "make chat",
-    "demo_note": "The chat app is a demo for trying messages; it is not how a product connects to ternguard.",
+    "demo_note": "The chat app is a demo; it is not how a product connects to ternguard.",
     "last_reported": {
       "providers": [],
       "recorded": false,
       "text": "The chat app has not reported its providers to this dashboard's store yet."
     },
-    "live_chats_href": "/sessions"
+    "launch": {
+      "after": ".",
+      "before": "To launch the chat app, see the ",
+      "link": {
+        "href": "https://github.com/terniumai/ternguard/blob/v0.0.0/QUICKSTART.md#4-try-your-own-messages",
+        "label": "Quickstart guide"
+      }
+    },
+    "live_chats_href": "/sessions",
+    "text": "The chat app lets you try your own messages and analyzes the conversation live. If it detects risk, the shield next to the reply turns yellow (medium) or red (high). It can also replace a harmful reply with more appropriate wording. Review the analysis under Live chats."
   },
   "connect": {
     "link": {

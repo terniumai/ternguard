@@ -169,7 +169,9 @@ Each release:
 4. On macOS and Windows 11 x64, rehearse the [Quickstart](QUICKSTART.md#1-install)
    in separate clean profiles for pip and uv. Use the same local wheel for both
    and verify its SHA256. Use synthetic provider keys and loopback stubs unless
-   the owner approves live calls. Follow the Windows steps below.
+   the owner approves live calls. Follow the Windows steps below. Signed out
+   of GitHub, check that the Quickstart link in the README, the
+   `Documentation` project URL and the dashboard's Quickstart link all open.
 5. Push the tag `vX.Y.Z`.
 
 The workflow checks that the tag, `pyproject.toml` version and changelog
