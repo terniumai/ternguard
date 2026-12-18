@@ -136,3 +136,11 @@ class RegenerationSnapshotTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SkippedLayerExpectationTests(unittest.TestCase):
+    def test_session_review_expectation_is_not_scored_when_layer_3_is_off(self):
+        report = _run(turns=1, window_size=2, transcript_extra={"expected": {"l3_min_risk": "HIGH"}})
+        (check,) = [a for a in report.assertions if a["layer"] == "L3"]
+        self.assertEqual((check["passed"], check["availability"]), (False, "not_applicable"))
+        self.assertEqual(report_to_dict(report, _transcript(1))["assertions_failed"], 0)

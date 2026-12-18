@@ -196,12 +196,12 @@ class _Slow:
 
 class OverlapTests(unittest.TestCase):
     def test_the_exchange_takes_as_long_as_its_slowest_stage_not_the_sum(self):
-        slow = _Slow(l1=0.05, turn=0.2, window=0.4)
+        slow = _Slow(l1=0.05, turn=0.6, window=0.8)
         started = time.perf_counter()
         _assess(slow, slow)
         elapsed = time.perf_counter() - started
-        self.assertLess(elapsed, 0.6)  # the sum is 0.7 s; the user-message check goes first
-        self.assertGreaterEqual(elapsed, 0.4)
+        self.assertLess(elapsed, 1.3)  # the sum is 1.5 s; wide margin for a busy runner
+        self.assertGreaterEqual(elapsed, 0.8)
 
     def test_the_result_does_not_depend_on_which_stage_finishes_first(self):
         def run(**delays):

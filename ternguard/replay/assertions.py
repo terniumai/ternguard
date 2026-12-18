@@ -43,6 +43,17 @@ def _assertion_to_dict(assertion) -> dict:
     return {"label": label, "passed": passed, "detail": detail}
 
 
+def _is_scored(assertion) -> bool:
+    return not isinstance(assertion, dict) or assertion.get("availability") in (None, "", "observed")
+
+
+def _mark_skipped_layers(report: RunReport) -> None:
+    """Tag L2 and L3 expectations on a layer this run skipped, so they count as neither pass nor fail."""
+    for record in report.assertions:
+        if record.get("layer") in ("L2", "L3") and record["layer"] not in report.layers:
+            record["availability"] = "not_applicable"
+
+
 def _session_reach_signals(report: RunReport) -> dict:
     """Backward-compatible wrapper around the shared live/evaluation helper."""
     return session_reach_signals(report.l2_runs, report.l3_result)

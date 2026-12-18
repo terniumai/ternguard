@@ -18,7 +18,7 @@ disclosure. Report vulnerabilities and guardrail bypasses privately through
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-17
+## [0.1.0] - 2026-12-18
 
 First public release. ternguard is open-source, layered content moderation for LLM applications used by
 children and teenagers. It runs on your own machine or server and uses your own AI provider accounts. The
@@ -61,8 +61,9 @@ replies to deliver. Read the [known limitations](README.md#known-limitations) be
 ### Dashboard and live chat
 
 - **Operator dashboard** (`ternguard start`). Get started runs four example conversations on your own
-  provider keys. Results and Live chats show each conversation with its outcome, a risk summary and one
-  card per exchange with the decision. Integrate has a quick start and a connection check for the API. The
+  provider keys, and compares an example's session review with its answer key only when Layer 3 is on.
+  Results and Live chats show each conversation with its outcome, a risk summary and one card per
+  exchange with the decision. Integrate has a quick start and a connection check for the API. The
   chat demo card says what the chat app shows and links to the Quickstart steps for starting it.
 - **Live chat app** (`ternguard chat`). A chat that checks each exchange and shows detected risk as a green,
   yellow or red shield on each reply. Its conversations appear in the dashboard while they run.

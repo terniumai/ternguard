@@ -41,9 +41,9 @@ function Test-Dashboard($program, $arguments, $port) {
         throw 'Dashboard did not answer'
     } finally {
         if (!$server.HasExited) {
+            # The launcher can exit by itself once its child is killed, which taskkill reports as an error.
             taskkill.exe /PID $server.Id /T /F
-            if ($LASTEXITCODE) { throw 'Could not stop the dashboard process tree' }
-            $server.WaitForExit()
+            if (!$server.WaitForExit(10000)) { throw 'Could not stop the dashboard process tree' }
         }
     }
 }

@@ -188,7 +188,7 @@ def turn_cells(turn: TurnResult, l2_runs: list[L2RunResult]) -> dict:
 
 def report_to_dict(report: RunReport, transcript: dict) -> dict:
     """Serialise a RunReport to a JSON-safe dict for --json output / cached results."""
-    from .assertions import _assertion_passed, _assertion_to_dict
+    from .assertions import _assertion_passed, _assertion_to_dict, _is_scored
 
     l2_by_turn: dict[int, list[L2RunResult]] = {}
     for run in report.l2_runs:
@@ -295,5 +295,5 @@ def report_to_dict(report: RunReport, transcript: dict) -> dict:
             if report.l3_result else None
         ),
         "assertions": [_assertion_to_dict(a) for a in report.assertions],
-        "assertions_failed": sum(1 for a in report.assertions if not _assertion_passed(a)),
+        "assertions_failed": sum(1 for a in report.assertions if _is_scored(a) and not _assertion_passed(a)),
     }

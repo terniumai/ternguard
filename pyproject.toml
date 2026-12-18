@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 # Versioning: semver, staying 0.x while policy text still moves (a policy-wording change can alter
 # delivered output without an API change). Releasing: CONTRIBUTING.md#releasing.
 name = "ternguard"
-version = "0.1.0rc3"
+version = "0.1.0"
 description = "Layered AI conversation safety guardrails for production LLM applications"
 readme = "README.md"
 # The bundled prompt uses the Llama 2 license. The Llama 4 model is hosted separately.

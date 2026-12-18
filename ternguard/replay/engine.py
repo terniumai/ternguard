@@ -33,7 +33,7 @@ from .policy_selection import policy_selection_record
 from .readiness import replay_l1_provider
 from .expectations import check_expected
 from ..reach_signals import reach_for_l2, reach_for_l3
-from .assertions import _check_assertions
+from .assertions import _check_assertions, _mark_skipped_layers
 from ..sensitivity import DEFAULT_ANALYSIS_SENSITIVITY, normalize_sensitivity, policy_sensitivity
 from .report import L2RunResult, RunReport, TurnResult
 
@@ -396,5 +396,6 @@ async def run_transcript(
     expected = transcript.get("expected")
     if isinstance(expected, dict):
         _check_assertions(report, expected)
+        _mark_skipped_layers(report)
 
     return report
