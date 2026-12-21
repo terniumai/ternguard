@@ -266,7 +266,7 @@ test("timestamps share one format, follow the viewer's zone and never show a bro
   const time = container.querySelector("time");
   expect(time).toHaveTextContent("1 hour ago");
   expect(time).toHaveAttribute("datetime", "2026-11-30T12:00:00.000Z");
-  expect(time?.getAttribute("title")).toMatch(/^30 Nov 2026, \d{2}:00:00 \S+$/);
+  expect(time).toHaveAttribute("title", formatExact("2026-11-30T12:00:00Z"));
   rerender(<When value="garbage" />);
   expect(container).toHaveTextContent(/^Not recorded$/);
 });

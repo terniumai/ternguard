@@ -5,6 +5,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { listEmptyFixture, listFilteredEmptyFixture, listRunsFixture, listSessionsFixture } from "../src/contract.fixtures";
 import type { ConversationList } from "../src/contract";
+import { formatExact } from "../src/datetime";
 import { ListScreen } from "../src/lists/ListScreen";
 
 afterEach(() => {
@@ -51,7 +52,7 @@ test("Live chats distinguishes empty, updating and retrying states", () => {
   const { rerender } = render(<ListScreen view={empty} updatedAt={0} now={10_000} />);
   expect(screen.getByText("No chats yet")).toBeVisible();
   expect(screen.getByText("make chat")).toBeVisible();
-  expect(screen.getByText("Last updated 10 seconds ago")).toHaveAttribute("title", expect.stringMatching(/^1 Jan 1970, /));
+  expect(screen.getByText("Last updated 10 seconds ago")).toHaveAttribute("title", formatExact(0));
   rerender(<ListScreen view={empty} failed />);
   expect(screen.getAllByText("Not updating, retrying").length).toBeGreaterThan(0);
   expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
