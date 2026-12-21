@@ -30,11 +30,12 @@ git clone https://github.com/terniumai/ternguard.git
 cd ternguard
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[openrouter,dev]"
+python -m pip install -e ".[openrouter,security,dev]"
 ```
 
-The `dev` extra installs Ruff. Use `.[together,dev]` if you run Layer 1
-through Together AI. Other extras are listed in [pyproject.toml](pyproject.toml).
+The `dev` extra installs Ruff. The `security` extra installs `cryptography`,
+which the full test suite needs. Use `.[together,security,dev]` if you run
+Layer 1 through Together AI. Other extras are listed in [pyproject.toml](pyproject.toml).
 Offline development needs no provider keys. To run a live example with your
 own provider account, follow the [Quickstart](QUICKSTART.md).
 
